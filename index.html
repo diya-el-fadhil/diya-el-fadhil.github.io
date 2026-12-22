@@ -1,536 +1,401 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DEF PORTFOLIO</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diya El Fadhil</title>
+<meta name="claude:search" content="A dark portfolio home page where particles gather from the edges, charge up, explode and settle into a living word. Interactive particle text with slow-motion hover.">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06070b;--ink:#eef1f8;--mute:#8d94a8;box-sizing:border-box;color-scheme:dark;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Poppins,system-ui,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.ui{position:fixed;z-index:1;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s;text-shadow:0 0 8px var(--bg),0 0 8px var(--bg)}
+.ready .ui{opacity:1;visibility:visible}
+a{color:var(--ink);text-decoration:none}a:hover,a:focus-visible{text-decoration:underline}
+#me{left:24px;top:calc(20px + env(safe-area-inset-top,0px))}#me strong,#me span,#me a{display:block}
+nav{left:24px;top:50%;transform:translateY(-50%)}nav a{display:block;color:var(--mute);padding:4px 0}nav a.cur{color:var(--ink);font-weight:700}
+#tag{right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));max-width:300px;text-align:right}
+@media(max-width:699px){nav{top:auto;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:none;display:flex;justify-content:center;gap:24px}#tag{display:none}}
+.t{position:absolute;width:min(300px,calc(100% - 76px));opacity:0;transition:opacity .5s}
+.t.on{opacity:1}
+.t h2{margin:0;font-size:1.35rem}
+.t p{margin:4px 0 0;color:var(--mute)}
+#end{left:24px;right:24px;width:auto;text-align:center;font-size:clamp(1.4rem,4vw,2.2rem)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#me{transform:translateX(calc(-100% - 40px))}
+nav{transform:translate(calc(-100% - 40px),-50%)}
+#tag{transform:translateX(calc(100% + 40px))}
+.ui{transition:opacity .5s,visibility .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.ready #me,.ready #tag{transform:none}.ready nav{transform:translateY(-50%)}
+@media(max-width:699px){nav{transform:translateY(200px)}.ready nav{transform:none}}
+@media(prefers-reduced-motion:reduce){.ui{transition:none}}
+.msg{position:fixed;left:0;right:0;max-width:34em;margin:0 auto;padding:0 28px;text-align:center;pointer-events:none;z-index:1;text-shadow:0 0 10px var(--bg);font-size:clamp(1rem,2.1vw,1.45rem)}
+.mid,.low{top:50%;transform:translateY(-50%)}
+#m5,#m7,#m8,#m9{top:67%}
+.msg{text-shadow:0 0 6px var(--bg),0 0 16px var(--bg),0 0 28px var(--bg)}
+#m1{font-weight:600}
+.msg .w{display:inline-block;opacity:0;will-change:opacity,transform,filter}
+html{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}body{-ms-overflow-style:none}
+.away #tag{opacity:0}
+#tech{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(48vw,380px);text-align:center;font-weight:600;font-size:clamp(1.15rem,3vw,2rem);line-height:1.2;opacity:0;pointer-events:none;z-index:1;text-shadow:0 0 12px var(--bg)}
+.tl{position:fixed;transform:translateX(-50%);font-size:.78rem;color:var(--mute);opacity:0;pointer-events:none;white-space:nowrap;text-shadow:0 0 8px var(--bg)}
+#sub{list-style:none;margin:0 0 4px 5px;padding:0 0 0 14px;border-left:1px solid rgba(255,255,255,.2);max-height:0;overflow:hidden;opacity:0;transition:max-height .7s,opacity .5s}
+nav.open #sub{max-height:240px;opacity:1}
+#sub li{position:relative;padding:4px 0;font-size:.86rem;color:var(--mute);cursor:pointer;transition:color .3s}
+#sub li.cur{color:var(--ink);font-weight:600}
+#sub li.cur::before{content:'';position:absolute;left:-15px;top:3px;bottom:3px;width:2px;background:var(--ink)}
+@media(max-width:699px){#sub{display:none}}
+</style>
 </head>
-
 <body>
-    <div class="wrapper">
-        <button class="ham">
-            <img src="./assets/images/def-logo@2x.png">
-        </button>
-        <div class="mobile-nav">
-            <button class="times">
-                <img src="./assets/images/close.png">
-            </button>
-            <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#about-section">About</a></li>
-                <li><a href="#project-section">Projects</a></li>
-                <li><a href="#exp-section">Experience</a></li>
-                <li><a href="#cert-section">Certificates</a></li>
-                <li><a href="#cont-section">Contact</a></li>
-            </ul>
-        </div>
-        <header>
-            <div class="container">
-                <nav id="main-nav" class="flex center between">
-                    <div class="left flex center between">
-                        <div class="logo">
-                            <img src="./assets/images/def-logo@2x.png" class="logo">
-                        </div>
-                        <div class="links">
-                            <a href="#">Home</a>
-                            <a href="#about-section">About</a>
-                            <a href="#project-section">Projects</a>
-                            <a href="#exp-section">Experience</a>
-                            <a href="#cert-section">Certificates</a>
-                            <a href="#cont-section">Contact</a>
-                        </div>
-                    </div>
-                    <div class="right center flex between">
-                        <a href="https://github.com/diya-el-fadhil">
-                        <img src="./assets/vectors/path_1_x2.svg" class="github">
-                        </a>
-                    </div>
-                </nav>
-                <div class="main flex flex1 center between">
-                    <div class="left flex1">
-                        <h3 class="name">Hi, I'm Diya El Fadhil</h3>
-                        <h1 class="title" id="typewriter"></h1>
-                        <div>
-                            <button class="cv" onclick="window.open('./assets/DiyaElFadhilPH.pdf', '_blank')"><strong>MY RESUME</strong></button>
-                        </div>
-                    </div>
-                    <div class="right flex1 flex center j-center">
-                        <img src="./assets/images/Def1.png">
-                    </div>
-            </div>
-            </header>
-        
-            <section class="sec" id="about-section">
-                <div class="container flex center between">
-                <div class="flex center between">
-                    <div class="left flex j-center">
-                        <span class="about-text">
-                        about
-                        </span>
-                    </div>
-                    <div class="line flex1 flex j-center">
-                    </div>
-                </div>
-                </div>
-                <div class="container">
-                    <p class="about-me">
-                        I'm all about bringing ideas to life, whether it's designing user-friendly interfaces that are a joy to use, or crafting the code that makes them tick. I love the challenge of taking a spark of an idea and turning it into something tangible – an interface so intuitive it feels natural, and code that runs smoothly behind the scenes. It's like being a digital sculptor, shaping both the look and feel of an experience, and the engine that powers it all.
-                    </p>
-                </div>
-                <div class="container flex center between">
-                    <div class="about-left flex1">
-                        <span class="about-text2">
-                            Designing
-                        </span><br>
-                        <span class="about-text3">
-                            50+ Works Completed
-                        </span>
-                    </div>
-                    <div class="about-divcenter flex1">
-                        <span class="about-text2">
-                            Web Development
-                        </span><br>
-                        <span class="about-text3">
-                            HTML , CSS , JavaScript
-                        </span>
-                    </div>
-                    <div class="about-right flex1">
-                        <span class="about-text2">
-                            Editing
-                        </span><br>
-                        <span class="about-text3">
-                            47+ hours Completed
-                        </span>
-                    </div>
-                </div>
-                <div class="container flex center between">
-                    <div class="about-left flex1">
-                        <span class="about-text21">
-                            Nationality
-                        </span><br>
-                        <span class="about-text3">
-                            INDIAN
-                        </span>
-                    </div>
-                    <div class="about-divcenter flex1">
-                        <span class="about-text21">
-                            Date Of Birth
-                        </span><br>
-                        <span class="about-text3">
-                            12 December 2003
-                        </span>
-                    </div>
-                    <div class="about-right flex1">
-                        <span class="about-text21">
-                            Languages
-                        </span><br>
-                        <span class="about-text3">
-                            Malayalam , English , Hindi
-                        </span>
-                    </div>
-                </div>
-            </section>
-        
-            <section class="sec" id="project-section">
-                <div class="container flex center between">
-                <div class="flex center between">
-                    <div class="left flex j-center">
-                        <span class="about-text">
-                        projects
-                        </span>
-                    </div>
-                    <div class="line2 flex1 flex j-center">
-                    </div>
-                </div>
-                </div>
-                <div class="container">
-                    <p class="about-me">
-                        As a passionate Computer Science and Engineering student with a flair for design and development, I have led and contributed to various innovative projects, showcasing my ability to blend technical skills with creativity to solve real-world problems.
-                    </p>
-                </div>
-                <div class="container flex center between">
-                    <div class="work-left flex1 flex center j-center">
-                            <img src="./assets/images/Leave Management.png" class="work-img"><br>
-                    </div>
-                    <div class="work-right flex1 flex center j-center">
-                            <img src="./assets/images/Travel.png" class="work-img"><br>
-                    </div>
-                </div>
-                <div class="container flex center between">
-                    <div class="about-left flex1">
-                        <span class="work-text">
-                            Leave Management System
-                        </span><br>
-                        <span class="about-text3">
-                            HTML , CSS , JavaScript
-                        </span>
-                    </div>
-                    <div class="about-right flex1">
-                        <span class="work-text">
-                            Travel Together
-                        </span><br>
-                        <span class="about-text3">
-                            HTML , CSS , JavaScript
-                        </span>
-                    </div>
-                </div>
-                <br>
-                <br>
-                <div class="container flex center between">
-                    <div class="work-left flex1 flex center j-center">
-                            <img src="./assets/images/Gesture.png" class="work-img"><br>
-                    </div>
-                    <div class="work-right flex1 flex center j-center">
-                            <img src="./assets/images/Pomodoro.png" class="work-img"><br>
-                    </div>
-                </div>
-                <div class="container flex center between">
-                    <div class="about-left flex1">
-                        <span class="work-text">
-                            Gesture Control System
-                        </span><br>
-                        <span class="about-text3">
-                            Python , OpenCV (package)
-                        </span>
-                    </div>
-                    <div class="about-right flex1">
-                        <span class="work-text">
-                            Pomodoro Web-App
-                        </span><br>
-                        <span class="about-text3">
-                            HTML , CSS , JavaScript
-                        </span>
-                    </div>
-                </div>
-            </section>
-            <section class="sec" id="exp-section">
-                <div class="container flex center between">
-                <div class="flex center between">
-                    <div class="left flex j-center">
-                        <span class="about-text">
-                        experience
-                        </span>
-                    </div>
-                    <div class="line3 flex1 flex j-center">
-                    </div>
-                </div>
-                </div>
-                <div class="container">
-                    <p class="about-me">
-                        I'm a designer and developer who thrives in both the digital and physical worlds. My experience encompasses designing user interfaces for web projects, as well as crafting layouts for printed materials. Additionally, I possess coding skills to add interactivity to web projects.
-                    </p>
-                </div>
-                <div class="container flex center between">
-                    <div class="work-left flex1 flex center j-center">
-                            <img src="./assets/images/Leave Management3.png" class="work-img"><br>
-                    </div>
-                    <div class="work-right flex1 flex center j-center">
-                            <img src="./assets/images/Leave Management5.png" class="work-img"><br>
-                    </div>
-                </div>
-                <div class="container flex center between">
-                    <div class="about-left flex1">
-                        <span class="work-text">
-                            College Magazine
-                        </span><br>
-                        <span class="about-text3">
-                            Canva , AI-Tools
-                        </span>
-                    </div>
-                    <div class="about-right flex1">
-                        <span class="work-text">
-                            Course Text
-                        </span><br>
-                        <span class="about-text3">
-                            Canva , AI-Tools
-                        </span>
-                    </div>
-                </div>
-                <br>
-                <br>
-                <div class="container flex center between">
-                    <div class="work-left flex1 flex center j-center">
-                            <img src="./assets/images/Leave Management2.png" class="work-img"><br>
-                    </div>
-                    <div class="work-right flex1 flex center j-center">
-                            <img src="./assets/images/Leave Management4.png" class="work-img"><br>
-                    </div>
-                </div>
-                <div class="container flex center between">
-                    <div class="about-left flex1">
-                        <span class="work-text">
-                            Auzy
-                        </span><br>
-                        <span class="about-text3">
-                            Founder
-                        </span>
-                    </div>
-                    <div class="about-right flex1">
-                        <span class="work-text">
-                            Mediate Solutions
-                        </span><br>
-                        <span class="about-text3">
-                            Chief Executive Officer
-                        </span>
-                    </div>
-                </div>
-            </section>
-            <section class="sec" id="cert-section">
-                <div class="container flex center between">
-                <div class="flex center between">
-                    <div class="left flex j-center">
-                        <span class="about-text">
-                        certificates
-                        </span>
-                    </div>
-                    <div class="line3 flex1 flex j-center">
-                    </div>
-                </div>
-                </div>
-                <div class="container">
-                    <p class="about-me">
-                        My journey of continuous improvement is documented here, with certifications showcasing my commitment to mastering the latest design and development tools.
-                    </p>
-                </div>
-                <div class="container flex center between">
-                    <div class="work-left flex1 flex center j-center">
-                        <a href="your-link-for-html-certification">
-                            <img src="./assets/images/Codedex html_page-0001.jpg" class="work-img">
-                        </a><br>
-                    </div>
-                    <div class="work-right flex1 flex center j-center">
-                        <a href="your-link-for-html-certification">
-                            <img src="./assets/images/Codedex css_page-0001.jpg" class="work-img">
-                        </a><br>
-                    </div>
-                </div>
-                <div class="container flex center between">
-                    <div class="about-left flex1">
-                        <a href="your-link-for-html-origin" class="work-text-link">
-                            <span class="work-text">
-                                The Origins I : HTML
-                            </span>
-                        </a><br>
-                        <span class="about-text3">
-                            By Codedex
-                        </span>
-                    </div>
-                    <div class="about-right flex1">
-                        <a href="your-link-for-css-origin" class="work-text-link">
-                            <span class="work-text">
-                                The Origins II: CSS
-                            </span>
-                        </a><br>
-                        <span class="about-text3">
-                            By Codedex
-                        </span>
-                    </div>
-                </div>
-                <br>
-                <br>
-                <div class="container flex center between">
-                    <div class="work-left flex1 flex center j-center">
-                        <a href="your-link-for-html-certification">
-                            <img src="./assets/images/Codedex Javascript_page-0001.jpg" class="work-img">
-                        </a><br>
-                    </div>
-                    <div class="work-right flex1 flex center j-center">
-                        <a href="your-link-for-html-certification">
-                            <img src="./assets/images/Generative A I.png" class="work-img">
-                        </a><br>
-                    </div>
-                </div>
-                <div class="container flex center between">
-                    <div class="about-left flex1">
-                        <a href="your-link-for-javascript-origin" class="work-text-link">
-                            <span class="work-text">
-                                The Origins III: JavaScript
-                            </span>
-                        </a><br>
-                        <span class="about-text3">
-                            By Codedex
-                        </span>
-                    </div>
-                    <div class="about-right flex1">
-                        <a href="your-link-for-generative-ai-intro" class="work-text-link">
-                            <span class="work-text">
-                                Intro to Generative AI
-                            </span>
-                        </a><br>
-                        <span class="about-text3">
-                            By Google
-                        </span>
-                    </div>
-                </div>
-                <br>
-                <br>
-                <div class="container flex center between">
-                    <div class="work-left flex1 flex center j-center">
-                        <a href="your-link-for-html-certification">
-                            <img src="./assets/images/LLM.png" class="work-img">
-                        </a><br>
-                    </div>
-                    <div class="work-right flex1 flex center j-center">
-                        <a href="your-link-for-html-certification">
-                            <img src="./assets/images/Introduction to Responsible AI.png" class="work-img">
-                        </a><br>
-                    </div>
-                </div>
-                <div class="container flex center between">
-                    <div class="about-left flex1">
-                        <a href="your-link-for-javascript-origin" class="work-text-link">
-                        <span class="work-text">
-                            Intro to LL Models 
-                        </span>
-                        </a><br>
-                        <span class="about-text3">
-                            By Google
-                        </span>
-                    </div>
-                    <div class="about-right flex1">
-                        <a href="your-link-for-javascript-origin" class="work-text-link">
-                        <span class="work-text">
-                            Intro to Responsible AI
-                        </span>
-                        </a><br>
-                        <span class="about-text3">
-                            By Google
-                        </span>
-                    </div>
-                </div>
-            </section>
-            <section class="sec-bottom" id="cont-section">
-                <div class="container flex center between">
-                <div class="flex center between">
-                    <div class="left flex j-center">
-                        <span class="about-text">
-                        contact me
-                        </span>
-                    </div>
-                    <div class="line4 flex1 flex j-center">
-                    </div>
-                </div>
-                </div>
-                <div class="container">
-                    <p class="about-me">
-                        Can I help turn your vision into reality? <br>Reach out and let's make something awesome together.
-                    </p>
-                </div>
-                <div class="container flex center between" id="bt">
-                    <div class="about-left flex1" id="cont-call">
-                        <a href="tel:+919497797015">
-                        <img src="./assets/images/call.png" class="contact-img">
-                        </a>
-                    </div>
-                    <div class="about-divcenter flex1" id="cont-gmail">
-                        <a href="your-link-here">
-                        <img src="./assets/images/gmail.png" class="contact-img">
-                        </a>
-                    </div>
-                    <div class="about-divcenter flex1" id="cont-insta">
-                        <a href="https://www.instagram.com/_.d_e_f._?igsh=MW84aHkweGxraThwdw==">
-                        <img src="./assets/images/instagram.png" class="contact-img">
-                        </a>
-                    </div>
-                    <div class="about-divcenter flex1" id="cont-git">
-                        <a href="https://github.com/diya-el-fadhil">
-                        <img src="./assets/images/github.png" class="contact-img">
-                        </a>
-                    </div>
-                    <div class="about-divcenter flex1" id="cont-linked">
-                        <a href="https://www.linkedin.com/in/diya-el-fadhil?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app">
-                        <img src="./assets/images/linkedin.png" class="contact-img">
-                        </a>
-                    </div>
-                    <div class="about-right flex1" id="cont-whatsapp">
-                        <a href="https://wa.me/message/6B7AWAFXMLCPM1">
-                        <img src="./assets/images/whatsapp.png" class="contact-img">
-                        </a>
-                    </div>
-            </section>
-    </div>
+<canvas aria-hidden="true"></canvas>
+<header class="ui" id="me"><strong>Diya El Fadhil</strong><span>DevOps Engineer · NeSt Digital</span><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></header>
+<nav class="ui" aria-label="Main"><a id="nHome" href="#home" class="cur">Home</a><a id="nHist" href="#history">History</a><ul id="sub"><li>C</li><li>HTML, CSS &amp; JavaScript</li><li>React</li><li>Git &amp; AI</li><li>DevOps</li></ul></nav>
+<p class="ui" id="tag">I build things for the web.</p>
+<h1 class="sr">Diya El Fadhil’s portfolio</h1>
+<main style="height:1620vh"></main>
+<div id="tech" aria-hidden="true">Tools I’ve picked up along the way</div>
+<div class="msg mid" id="m1">I’m Diya El Fadhil, a DevOps Engineer at NeSt Digital. This is the story of how curiosity got me here.</div>
+<div class="msg low" id="m2">It began with one simple habit: I love learning new things.</div>
+<div class="msg low" id="m3">Every answer opened another question, so I kept exploring new ideas and made the most of every opportunity.</div>
+<div class="msg low" id="m4">Somewhere along the way I learned there is design in everything, from a line of code to a single click.</div>
+<div class="msg mid" id="m5">It started with C. It showed me how a program really works: variables, loops, functions and memory.</div>
+<div class="msg mid" id="m6">Then the web: HTML for structure, CSS for style, JavaScript for behavior, and a place for every box to belong.</div>
+<div class="msg mid" id="m7">Then came React, and the libraries around it. I explored how far a few good components can go.</div>
+<div class="msg mid" id="m8">I picked up Git to keep every change safe, and learned to use AI efficiently to build websites and much more.</div>
+<div class="msg mid" id="m9">Then the career began. I became a DevOps Engineer and learned the tools the job asks for, from containers and clusters to cloud and pipelines.</div>
 <script>
-    let ham = document.querySelector('.ham');
-    let times = document.querySelector('.times');
-    let mobileNav = document.querySelector('.mobile-nav');
-    ham.addEventListener('click', function(){
-        mobileNav.classList.add('open');
-    });
-
-    times.addEventListener('click', function(){
-        mobileNav.classList.remove('open');
-    });
-
-
-document.addEventListener('DOMContentLoaded', function() {
-    const textArray = ["Frontend Developer", "Graphic\nDesigner", "Video Editor"];
-    const typingSpeed = 100;
-    const erasingSpeed = 50;
-    const newTextDelay = 2000; // Delay between current and next text
-    let textArrayIndex = 0;
-    let charIndex = 0;
-
-    function type() {
-        if (charIndex < textArray[textArrayIndex].length) {
-            document.querySelector("#typewriter").textContent += textArray[textArrayIndex].charAt(charIndex);
-            charIndex++;
-            setTimeout(type, typingSpeed);
-        } else {
-            setTimeout(erase, newTextDelay);
-        }
-    }
-
-    function erase() {
-        if (charIndex > 0) {
-            document.querySelector("#typewriter").textContent = textArray[textArrayIndex].substring(0, charIndex - 1);
-            charIndex--;
-            setTimeout(erase, erasingSpeed);
-        } else {
-            textArrayIndex++;
-            if (textArrayIndex >= textArray.length) textArrayIndex = 0;
-            setTimeout(type, typingSpeed + 1100);
-        }
-    }
-
-    setTimeout(type, newTextDelay + 250);
+const c=document.querySelector('canvas'),x=c.getContext('2d'),
+calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MSGS=[['m1',.25,.65,.95,1.1],['m2',1.45,1.85,2.2,2.35],['m3',2.7,3.2,3.55,3.7],['m4',4.1,4.5,4.8,4.95],['m5',7.6,8.1,8.7,8.85],['m6',9.4,9.9,10.35,10.5],['m7',11,11.45,11.95,12.1],['m8',12.6,13.05,13.55,13.7],['m9',14.2,14.8,99,100]].map(([id,a,b,c,d])=>{
+  const el=document.getElementById(id);
+  el.innerHTML=el.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+  return {el,a,b,c,d,words:[...el.querySelectorAll('.w')]};
 });
+const ICONS={"kubernetes":["M10.204 14.35l.007.01-.999 2.413a5.171 5.171 0 0 1-2.075-2.597l2.578-.437.004.005a.44.44 0 0 1 .484.606zm-.833-2.129a.44.44 0 0 0 .173-.756l.002-.011L7.585 9.7a5.143 5.143 0 0 0-.73 3.255l2.514-.725.002-.009zm1.145-1.98a.44.44 0 0 0 .699-.337l.01-.005.15-2.62a5.144 5.144 0 0 0-3.01 1.442l2.147 1.523.004-.002zm.76 2.75l.723.349.722-.347.18-.78-.5-.623h-.804l-.5.623.179.779zm1.5-3.095a.44.44 0 0 0 .7.336l.008.003 2.134-1.513a5.188 5.188 0 0 0-2.992-1.442l.148 2.615.002.001zm10.876 5.97l-5.773 7.181a1.6 1.6 0 0 1-1.248.594l-9.261.003a1.6 1.6 0 0 1-1.247-.596l-5.776-7.18a1.583 1.583 0 0 1-.307-1.34L2.1 5.573c.108-.47.425-.864.863-1.073L11.305.513a1.606 1.606 0 0 1 1.385 0l8.345 3.985c.438.209.755.604.863 1.073l2.062 8.955c.108.47-.005.963-.308 1.34zm-3.289-2.057c-.042-.01-.103-.026-.145-.034-.174-.033-.315-.025-.479-.038-.35-.037-.638-.067-.895-.148-.105-.04-.18-.165-.216-.216l-.201-.059a6.45 6.45 0 0 0-.105-2.332 6.465 6.465 0 0 0-.936-2.163c.052-.047.15-.133.177-.159.008-.09.001-.183.094-.282.197-.185.444-.338.743-.522.142-.084.273-.137.415-.242.032-.024.076-.062.11-.089.24-.191.295-.52.123-.736-.172-.216-.506-.236-.745-.045-.034.027-.08.062-.111.088-.134.116-.217.23-.33.35-.246.25-.45.458-.673.609-.097.056-.239.037-.303.033l-.19.135a6.545 6.545 0 0 0-4.146-2.003l-.012-.223c-.065-.062-.143-.115-.163-.25-.022-.268.015-.557.057-.905.023-.163.061-.298.068-.475.001-.04-.001-.099-.001-.142 0-.306-.224-.555-.5-.555-.275 0-.499.249-.499.555l.001.014c0 .041-.002.092 0 .128.006.177.044.312.067.475.042.348.078.637.056.906a.545.545 0 0 1-.162.258l-.012.211a6.424 6.424 0 0 0-4.166 2.003 8.373 8.373 0 0 1-.18-.128c-.09.012-.18.04-.297-.029-.223-.15-.427-.358-.673-.608-.113-.12-.195-.234-.329-.349-.03-.026-.077-.062-.111-.088a.594.594 0 0 0-.348-.132.481.481 0 0 0-.398.176c-.172.216-.117.546.123.737l.007.005.104.083c.142.105.272.159.414.242.299.185.546.338.743.522.076.082.09.226.1.288l.16.143a6.462 6.462 0 0 0-1.02 4.506l-.208.06c-.055.072-.133.184-.215.217-.257.081-.546.11-.895.147-.164.014-.305.006-.48.039-.037.007-.09.02-.133.03l-.004.002-.007.002c-.295.071-.484.342-.423.608.061.267.349.429.645.365l.007-.001.01-.003.129-.029c.17-.046.294-.113.448-.172.33-.118.604-.217.87-.256.112-.009.23.069.288.101l.217-.037a6.5 6.5 0 0 0 2.88 3.596l-.09.218c.033.084.069.199.044.282-.097.252-.263.517-.452.813-.091.136-.185.242-.268.399-.02.037-.045.095-.064.134-.128.275-.034.591.213.71.248.12.556-.007.69-.282v-.002c.02-.039.046-.09.062-.127.07-.162.094-.301.144-.458.132-.332.205-.68.387-.897.05-.06.13-.082.215-.105l.113-.205a6.453 6.453 0 0 0 4.609.012l.106.192c.086.028.18.042.256.155.136.232.229.507.342.84.05.156.074.295.145.457.016.037.043.09.062.129.133.276.442.402.69.282.247-.118.341-.435.213-.71-.02-.039-.045-.096-.065-.134-.083-.156-.177-.261-.268-.398-.19-.296-.346-.541-.443-.793-.04-.13.007-.21.038-.294-.018-.022-.059-.144-.083-.202a6.499 6.499 0 0 0 2.88-3.622c.064.01.176.03.213.038.075-.05.144-.114.28-.104.266.039.54.138.87.256.154.06.277.128.448.173.036.01.088.019.13.028l.009.003.007.001c.297.064.584-.098.645-.365.06-.266-.128-.537-.423-.608zM16.4 9.701l-1.95 1.746v.005a.44.44 0 0 0 .173.757l.003.01 2.526.728a5.199 5.199 0 0 0-.108-1.674A5.208 5.208 0 0 0 16.4 9.7zm-4.013 5.325a.437.437 0 0 0-.404-.232.44.44 0 0 0-.372.233h-.002l-1.268 2.292a5.164 5.164 0 0 0 3.326.003l-1.27-2.296h-.01zm1.888-1.293a.44.44 0 0 0-.27.036.44.44 0 0 0-.214.572l-.003.004 1.01 2.438a5.15 5.15 0 0 0 2.081-2.615l-2.6-.44-.004.005z",24],"docker":["M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z",24],"azure":["M43.983 4.653a5.911 5.911 0 015.6 4.022l35.91 106.396a5.911 5.911 0 01-5.603 7.802h41.38a5.917 5.917 0 004.8-2.465 5.909 5.909 0 00.798-5.34L90.961 8.672a5.91 5.91 0 00-5.602-4.022zm-1.336.478a5.92 5.92 0 00-5.61 4.029L1.132 115.55a5.91 5.91 0 005.6 7.8h28.893c1.239 0 2.446-.41 3.452-1.113a5.923 5.923 0 002.157-2.916l7.019-20.71-13.411-12.857c-.246-.273-1.353-2.274-.369-4.002 1.108-1.659 2.955-1.659 2.955-1.659h17.285l9.074-26.145L48.274 8.321c-.042-.205-.914-1.365-2.281-2.28-1.37-.915-3.345-.909-3.345-.909zm-4.88 75.74a2.724 2.724 0 00-1.86 4.718l37.83 35.31c1.101 1.03 2.502 1.631 4.007 1.631 0 0 1.282.068 2.055-.033 1.817-.273 3.525-1.768 4.09-2.39 1.457-1.939.794-4.95.794-4.95l-11.45-34.28z",128],"azuredevops":["M120.89 28.445v69.262l-28.445 23.324-44.09-16.07v15.93L23.395 88.25l72.746 5.688V31.574ZM96.64 31.93 55.82 7.11v16.285L18.348 34.418 7.109 48.852v32.785l16.075 7.11V46.718Zm0 0",128],"terraform":["M1.44 0v7.575l6.561 3.79V3.787zm21.12 4.227l-6.561 3.791v7.574l6.56-3.787zM8.72 4.23v7.575l6.561 3.787V8.018zm0 8.405v7.575L15.28 24v-7.578z",24],"helm":["M12.337 0c-.475 0-.861 1.016-.861 2.269 0 .527.069 1.011.183 1.396a8.514 8.514 0 0 0-3.961 1.22 5.229 5.229 0 0 0-.595-1.093c-.606-.866-1.34-1.436-1.79-1.43a.381.381 0 0 0-.217.066c-.39.273-.123 1.326.596 2.353.267.381.559.705.84.948a8.683 8.683 0 0 0-1.528 1.716h1.734a7.179 7.179 0 0 1 5.381-2.421 7.18 7.18 0 0 1 5.382 2.42h1.733a8.687 8.687 0 0 0-1.32-1.53c.35-.249.735-.643 1.078-1.133.719-1.027.986-2.08.596-2.353a.382.382 0 0 0-.217-.065c-.45-.007-1.184.563-1.79 1.43a4.897 4.897 0 0 0-.676 1.325 8.52 8.52 0 0 0-3.899-1.42c.12-.39.193-.887.193-1.429 0-1.253-.386-2.269-.862-2.269zM1.624 9.443v5.162h1.358v-1.968h1.64v1.968h1.357V9.443H4.62v1.838H2.98V9.443zm5.912 0v5.162h3.21v-1.108H8.893v-.95h1.64v-1.142h-1.64v-.84h1.853V9.443zm4.698 0v5.162h3.218v-1.362h-1.86v-3.8zm4.706 0v5.162h1.364v-2.643l1.357 1.225 1.35-1.232v2.65h1.365V9.443h-.614l-2.1 1.914-2.109-1.914zm-11.82 7.28a8.688 8.688 0 0 0 1.412 1.548 5.206 5.206 0 0 0-.841.948c-.719 1.027-.985 2.08-.596 2.353.39.273 1.289-.338 2.007-1.364a5.23 5.23 0 0 0 .595-1.092 8.514 8.514 0 0 0 3.961 1.219 5.01 5.01 0 0 0-.183 1.396c0 1.253.386 2.269.861 2.269.476 0 .862-1.016.862-2.269 0-.542-.072-1.04-.193-1.43a8.52 8.52 0 0 0 3.9-1.42c.121.4.352.865.675 1.327.719 1.026 1.617 1.637 2.007 1.364.39-.273.123-1.326-.596-2.353-.343-.49-.727-.885-1.077-1.135a8.69 8.69 0 0 0 1.202-1.36h-1.771a7.174 7.174 0 0 1-5.227 2.252 7.174 7.174 0 0 1-5.226-2.252z",24],"git":["M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z",24],"linux":["M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z",24],"kafka":["M9.71 2.136a1.43 1.43 0 0 0-2.047 0h-.007a1.48 1.48 0 0 0-.421 1.042c0 .41.161.777.422 1.039l.007.007c.257.264.616.426 1.019.426.404 0 .766-.162 1.027-.426l.003-.007c.261-.262.421-.629.421-1.039 0-.408-.159-.777-.421-1.042H9.71zM8.683 22.295c.404 0 .766-.167 1.027-.429l.003-.008c.261-.261.421-.631.421-1.036 0-.41-.159-.778-.421-1.044H9.71a1.42 1.42 0 0 0-1.027-.432 1.4 1.4 0 0 0-1.02.432h-.007c-.26.266-.422.634-.422 1.044 0 .406.161.775.422 1.036l.007.008c.258.262.617.429 1.02.429zm7.89-4.462c.359-.096.683-.33.882-.684l.027-.052a1.47 1.47 0 0 0 .114-1.067 1.454 1.454 0 0 0-.675-.896l-.021-.014a1.425 1.425 0 0 0-1.078-.132c-.36.091-.684.335-.881.686-.2.349-.241.75-.146 1.119.099.363.33.691.675.896h.002c.346.203.737.239 1.101.144zm-6.405-7.342a2.083 2.083 0 0 0-1.485-.627c-.58 0-1.103.242-1.482.627-.378.385-.612.916-.612 1.507s.233 1.124.612 1.514a2.08 2.08 0 0 0 2.967 0c.379-.39.612-.923.612-1.514s-.233-1.122-.612-1.507zm-.835-2.51c.843.141 1.6.552 2.178 1.144h.004c.092.093.182.196.265.299l1.446-.851a3.176 3.176 0 0 1-.047-1.808 3.149 3.149 0 0 1 1.456-1.926l.025-.016a3.062 3.062 0 0 1 2.345-.306c.77.21 1.465.721 1.898 1.482v.002c.431.757.518 1.626.313 2.408a3.145 3.145 0 0 1-1.456 1.928l-.198.118h-.02a3.095 3.095 0 0 1-2.154.201 3.127 3.127 0 0 1-1.514-.944l-1.444.848a4.162 4.162 0 0 1 0 2.879l1.444.846c.413-.47.939-.789 1.514-.944a3.041 3.041 0 0 1 2.371.319l.048.023v.002a3.17 3.17 0 0 1 1.408 1.906 3.215 3.215 0 0 1-.313 2.405l-.026.053-.003-.005a3.147 3.147 0 0 1-1.867 1.436 3.096 3.096 0 0 1-2.371-.318v-.006a3.156 3.156 0 0 1-1.456-1.927 3.175 3.175 0 0 1 .047-1.805l-1.446-.848a3.905 3.905 0 0 1-.265.294l-.004.005a3.938 3.938 0 0 1-2.178 1.138v1.699a3.09 3.09 0 0 1 1.56.862l.002.004c.565.572.914 1.368.914 2.243 0 .873-.35 1.664-.914 2.239l-.002.009a3.1 3.1 0 0 1-2.21.931 3.1 3.1 0 0 1-2.206-.93h-.002v-.009a3.186 3.186 0 0 1-.916-2.239c0-.875.35-1.672.916-2.243v-.004h.002a3.1 3.1 0 0 1 1.558-.862v-1.699a3.926 3.926 0 0 1-2.176-1.138l-.006-.005a4.098 4.098 0 0 1-1.173-2.874c0-1.122.452-2.136 1.173-2.872h.006a3.947 3.947 0 0 1 2.176-1.144V6.289a3.137 3.137 0 0 1-1.558-.864h-.002v-.004a3.192 3.192 0 0 1-.916-2.243c0-.871.35-1.669.916-2.243l.002-.002A3.084 3.084 0 0 1 8.683 0c.861 0 1.641.355 2.21.932v.002h.002c.565.574.914 1.372.914 2.243 0 .876-.35 1.667-.914 2.243l-.002.005a3.142 3.142 0 0 1-1.56.864v1.692zm8.121-1.129l-.012-.019a1.452 1.452 0 0 0-.87-.668 1.43 1.43 0 0 0-1.103.146h.002c-.347.2-.58.529-.677.896-.095.365-.054.768.146 1.119l.007.009c.2.347.519.579.874.673.357.103.755.059 1.098-.144l.019-.009a1.47 1.47 0 0 0 .657-.885 1.493 1.493 0 0 0-.141-1.118",24],"mongodb":["M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z",24],"redis":["M22.71 13.145c-1.66 2.092-3.452 4.483-7.038 4.483-3.203 0-4.397-2.825-4.48-5.12.701 1.484 2.073 2.685 4.214 2.63 4.117-.133 6.94-3.852 6.94-7.239 0-4.05-3.022-6.972-8.268-6.972-3.752 0-8.4 1.428-11.455 3.685C2.59 6.937 3.885 9.958 4.35 9.626c2.648-1.904 4.748-3.13 6.784-3.744C8.12 9.244.886 17.05 0 18.425c.1 1.261 1.66 4.648 2.424 4.648.232 0 .431-.133.664-.365a100.49 100.49 0 0 0 5.54-6.765c.222 3.104 1.748 6.898 6.014 6.898 3.819 0 7.604-2.756 9.33-8.965.2-.764-.73-1.361-1.261-.73zm-4.349-5.013c0 1.959-1.926 2.922-3.685 2.922-.941 0-1.664-.247-2.235-.568 1.051-1.592 2.092-3.225 3.21-4.973 1.972.334 2.71 1.43 2.71 2.619z",24],"elasticsearch":["M13.394 0C8.683 0 4.609 2.716 2.644 6.667h15.641a4.77 4.77 0 0 0 3.073-1.11c.446-.375.864-.785 1.247-1.243l.001-.002A11.974 11.974 0 0 0 13.394 0zM1.804 8.889a12.009 12.009 0 0 0 0 6.222h14.7a3.111 3.111 0 1 0 0-6.222zm.84 8.444C4.61 21.283 8.684 24 13.395 24c3.701 0 7.011-1.677 9.212-4.312l-.001-.002a9.958 9.958 0 0 0-1.247-1.243 4.77 4.77 0 0 0-3.073-1.11z",24]},
+  KEYS=['kubernetes','docker','azure','azuredevops','terraform','helm','git','linux','kafka','mongodb','redis','elasticsearch'],
+  NAMES=['Kubernetes','Docker','Microsoft Azure','Azure DevOps','Terraform','Helm','Git','Linux','Apache Kafka','MongoDB','Redis','Elasticsearch'],
+  techEl=document.getElementById('tech'),navEl=document.querySelector('nav'),navHome=document.getElementById('nHome'),nHist=document.getElementById('nHist'),
+  subLis=[...document.querySelectorAll('#sub li')],CHN=['C','HTML, CSS & JavaScript','React','Git & AI','DevOps'],
 
+  tl=NAMES.map(n=>{const d=document.createElement('div');d.className='tl';d.textContent=n;document.body.appendChild(d);return d});
+let cyG=0,gitPts=[[0,0]],pipePts=[[0,0]],pipeAxis=[0,0,0,0],codeC=[[0,0]],codeW=[[0,0]],shape3=[],su=0,nHome=0,shapePts=[],logoPts=[],LP=[],tiltX=0,tiltY=0,tpx=-1,tpy=-1,ss=0,arrow=[],W,H,P=[],def,small,start=0,prev=0,burst=calm,mx=-999,my=-999,boom=0;
+const rnd=(a=1)=>Math.random()*a;
+function word(str,cy,size,face='700 #px "Space Grotesk",sans-serif',step,thick=.04){
+  const o=document.createElement('canvas');o.width=W;o.height=H;
+  const g=o.getContext('2d');
+  g.font=face.replace('#',size);
+  const m=g.measureText(str).width;
+  if(m>W*.9)g.font=face.replace('#',size*W*.9/m);
+  g.textAlign='left';g.textBaseline='middle';g.fillStyle='#fff';g.strokeStyle='#fff';g.lineJoin='round';g.lineWidth=size*thick;
+  // draw letter by letter so the gap between them can be widened
+  const gap=size*.16,ws=[...str].map(ch=>g.measureText(ch).width);
+  let cx=W/2-(ws.reduce((a,b)=>a+b,0)+gap*(ws.length-1))/2;
+  [...str].forEach((ch,k)=>{g.fillText(ch,cx,cy);g.strokeText(ch,cx,cy);cx+=ws[k]+gap});
+  const d=g.getImageData(0,0,W,H).data,pts=[],s=step||(size<120?2:3);
+  for(let y=0;y<H;y+=s)for(let i=0;i<W;i+=s)if(d[(y*W+i)*4+3]>128)pts.push([i,y]);
+  return pts.sort(()=>Math.random()-.5);
+}
 
-document.addEventListener('DOMContentLoaded', function() {
-    // Select all links with hashes
-    const links = document.querySelectorAll('a[href*="#"]');
+Object.assign(ICONS,{square:['M3 3H21V21H3Z',24,'s'],triangle:['M12 3.5L21.5 20H2.5Z',24,'s'],
+  pointer:['M5 3L5 20L9.2 15.8L12.2 22L14.8 20.8L11.9 14.7L18 14.7Z',24]});
+function monoPts(lines,px,cx,cy){ // code text as points, ordered line by line, left to right
+  const o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d');
+  g.font=`600 ${px}px ui-monospace,Menlo,Consolas,'Courier New',monospace`;g.textBaseline='middle';g.fillStyle='#fff';
+  const lh=px*1.55,w=Math.max(...lines.map(l=>g.measureText(l).width)),x0=cx-w/2,y0=cy-(lines.length-1)*lh/2;
+  lines.forEach((l,k)=>g.fillText(l,x0,y0+k*lh));
+  const d=g.getImageData(0,0,W,H).data,pts=[];
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++)if(d[(j*W+i)*4+3]>128)pts.push([i,j,Math.round((j-y0)/lh)*1e5+i]);
+  return pts.sort((a,b)=>a[2]-b[2]);
+}
+function rrPt(hw,hh,r,u){ // point on a rounded rectangle, u in [0,1)
+  r=Math.max(.5,Math.min(r,hw,hh));const wS=2*hw-2*r,hS=2*hh-2*r,arc=Math.PI*r/2;let q=u*(2*wS+2*hS+4*arc);
+  if(q<wS)return[-hw+r+q,-hh];q-=wS;
+  if(q<arc){const a=-Math.PI/2+q/r;return[hw-r+Math.cos(a)*r,-hh+r+Math.sin(a)*r]}q-=arc;
+  if(q<hS)return[hw,-hh+r+q];q-=hS;
+  if(q<arc){const a=q/r;return[hw-r+Math.cos(a)*r,hh-r+Math.sin(a)*r]}q-=arc;
+  if(q<wS)return[hw-r-q,hh];q-=wS;
+  if(q<arc){const a=Math.PI/2+q/r;return[-hw+r+Math.cos(a)*r,hh-r+Math.sin(a)*r]}q-=arc;
+  if(q<hS)return[-hw,hh-r-q];q-=hS;
+  const a=Math.PI+q/r;return[-hw+r+Math.cos(a)*r,-hh+r+Math.sin(a)*r];
+}
+function drawPts(fn){ // run a canvas drawing, return its lit pixels as points
+  const o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d');
+  g.strokeStyle=g.fillStyle='#fff';g.lineCap='round';g.lineJoin='round';fn(g);
+  const d=g.getImageData(0,0,W,H).data,pts=[];
+  for(let j=0;j<H;j+=2)for(let i=0;i<W;i+=2)if(d[(j*W+i)*4+3]>128)pts.push([i,j]);
+  return pts.sort(()=>Math.random()-.5);
+}
+function iconPts(key,size,step){
+  const [d,vb,mode]=ICONS[key],n=Math.ceil(size),o=document.createElement('canvas');o.width=o.height=n;
+  const g=o.getContext('2d');g.scale(n/vb,n/vb);g.fillStyle=g.strokeStyle='#fff';g.lineWidth=2;g.lineJoin='round';
+  if(mode==='s')g.stroke(new Path2D(d));else g.fill(new Path2D(d));
+  const a=g.getImageData(0,0,n,n).data,pts=[];
+  for(let y=0;y<n;y+=step)for(let i=0;i<n;i+=step)if(a[(y*n+i)*4+3]>128)pts.push([i-n/2,y-n/2]);
+  return pts.sort(()=>Math.random()-.5);
+}
 
-    for (const link of links) {
-        link.addEventListener('click', function(event) {
-            event.preventDefault();
+function build(){
+  W=innerWidth;H=innerHeight;
+  const r=Math.min(devicePixelRatio||1,2);
+  c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);
+  def=word('Def',H/2,Math.min(W*.33,H*.3,300),'#px "Patrick Hand","Comic Sans MS",cursive',1);
+  small=word('Def',H/2,Math.max(60,Math.min(W*.09,100)),'#px "Patrick Hand","Comic Sans MS",cursive',1,.001);
+  const sizeH=Math.min(W*.33,H*.3,300),len=Math.max(24,Math.min(34,H*.042)),ay=H/2+sizeH*.58+46;
+  arrow=[];
+  const dot=(px,py)=>arrow.push([W/2+px,ay+py]);
+  for(let k=0;k<70;k++){const t=k/69;dot((rnd()-.5)*2.4+Math.sin(t*5)*1.2,t*len)}
+  for(const d of [-1,1])for(let k=0;k<24;k++){const t=k/23;dot(d*t*len*.3+(rnd()-.5)*2,len-t*len*.3+(rnd()-.5)*2)}
+  const cols=W<700?3:4,rows=12/cols,topM=100,botM=W<700?84:56,cw=W/cols,ch=(H-topM-botM)/rows,lsz=Math.min(cw,ch)*.5;
+  logoPts=KEYS.map(k=>iconPts(k,lsz,1));
+  LP=KEYS.map((k,j)=>[(j%cols+.5)*cw,topM+(Math.floor(j/cols)+.5)*ch-12]);
+  tl.forEach((el,j)=>{el.style.left=LP[j][0]+'px';el.style.top=LP[j][1]+lsz/2+8+'px'});
+  const S=Math.min(W,H)*.2,V=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],
+    cube=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].map(([a,b])=>[V[a],V[b]]),
+    T=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]],
+    tetra=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]].map(([a,b])=>[T[a],T[b]]);
+  shape3=[[cube,1],[tetra,1.25]].map(([edges,k])=>Array.from({length:4000},()=>{
+    const [a,b]=edges[rnd(edges.length)|0],t=rnd();
+    return [0,1,2].map(m=>(a[m]+(b[m]-a[m])*t)*S*k+(rnd()-.5)*3)}));
+  const cpx=Math.max(12,Math.min(30,W*.84/18));
+  codeC=monoPts(['#include <stdio.h>','','int main() {','    printf("Hello, world!\\n");','    return 0;','}'],cpx,W/2,H/2);
+  codeW=monoPts(['.box { padding: 24px; }'],Math.max(12,Math.min(24,W*.8/14)),W/2,H-(W<700?122:86));
+  cyG=H*.36;
+  const gw=Math.min(W*.84,640),gh=Math.min(gw*.5,H*.3),cr=W<700?6:8,GX=f=>W/2+f*gw,GY=f=>cyG+f*gh;
+  gitPts=drawPts(g=>{ // branches and commits, with a spark for AI
+    g.lineWidth=3;g.beginPath();g.moveTo(GX(-.5),GY(0));g.lineTo(GX(.5),GY(0));
+    g.moveTo(GX(-.28),GY(0));g.bezierCurveTo(GX(-.2),GY(0),GX(-.2),GY(-.5),GX(-.12),GY(-.5));g.lineTo(GX(.1),GY(-.5));g.bezierCurveTo(GX(.2),GY(-.5),GX(.18),GY(0),GX(.26),GY(0));
+    g.moveTo(GX(-.05),GY(0));g.bezierCurveTo(GX(.03),GY(0),GX(.03),GY(.5),GX(.11),GY(.5));g.lineTo(GX(.3),GY(.5));g.bezierCurveTo(GX(.38),GY(.5),GX(.36),GY(0),GX(.44),GY(0));
+    g.stroke();
+    const cm=[[-.5,0],[-.28,0],[.26,0],[.5,0],[-.12,-.5],[.1,-.5],[.11,.5],[.3,.5]];
+    g.globalCompositeOperation='destination-out';
+    for(const [a,b] of cm){g.beginPath();g.arc(GX(a),GY(b),cr+4,0,6.29);g.fill()}
+    g.globalCompositeOperation='source-over';
+    for(const [a,b] of cm){g.beginPath();g.arc(GX(a),GY(b),cr,0,6.29);g.stroke()}
+    const star=(cx,cy,r)=>{g.beginPath();g.moveTo(cx,cy-r);g.quadraticCurveTo(cx,cy,cx+r,cy);g.quadraticCurveTo(cx,cy,cx,cy+r);g.quadraticCurveTo(cx,cy,cx-r,cy);g.quadraticCurveTo(cx,cy,cx,cy-r);g.fill()};
+    star(GX(.36),GY(-.62),Math.max(16,gh*.2));star(GX(.47),GY(-.28),Math.max(8,gh*.09));
+  });
+  const hv=W<700,bw=hv?W*.5:Math.min(W*.88,760)*.15,bh=hv?H*.06:Math.min(H*.15,84),
+    pos=[0,1,2,3,4].map(j=>hv?[W/2,cyG+(j-2)*H*.1]:[W/2+(j-2)*(Math.min(W*.88,760)-bw)/4,cyG]);
+  pipeAxis=[pos[0][0],pos[0][1],pos[4][0],pos[4][1]];
+  pipePts=drawPts(g=>{ // a CI/CD style pipeline: five stages joined by arrows
+    g.lineWidth=2.6;
+    pos.forEach(([x,y],j)=>{
+      g.beginPath();if(g.roundRect)g.roundRect(x-bw/2,y-bh/2,bw,bh,10);else g.rect(x-bw/2,y-bh/2,bw,bh);g.stroke();
+      g.beginPath();g.arc(hv?x-bw/2+16:x,hv?y:y-bh*.18,4,0,6.29);g.fill();
+      if(j<4){const [nx,ny]=pos[j+1],x1=hv?x:x+bw/2,y1=hv?y+bh/2:y,x2=hv?nx:nx-bw/2,y2=hv?ny-bh/2:ny;
+        g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();
+        g.beginPath();if(hv){g.moveTo(x2,y2);g.lineTo(x2-6,y2-9);g.lineTo(x2+6,y2-9)}else{g.moveTo(x2,y2);g.lineTo(x2-9,y2-6);g.lineTo(x2-9,y2+6)}g.fill()}
+    });
+  });
+  shapePts=['square','triangle','pointer'].map(k=>iconPts(k,Math.min(W,H)*.52,2));
+  nHome=Math.min(def.length,W<700?3200:6000);const n=nHome+(W<700?1800:3500);
+  while(P.length<n){
+    const p={vx:0,vy:0,t:rnd(1e5),k:.005+rnd(.009),s:1.1+rnd(1),f:rnd(6.28),w:.0005+rnd(.0009),
+      r:Math.random()<.2?6+rnd(18):.4+rnd(1.2),wait:rnd(450),dx:(rnd()+rnd()+rnd()-1.5)*1.2,dy:(rnd()+rnd()+rnd()-1.5)*1.2};
+    if(Math.random()<.03){const a=rnd(6.28),d=4+rnd(9);p.dx=Math.cos(a)*d;p.dy=Math.sin(a)*d}
+    const side=rnd(4)|0,o=20+rnd(160);
+    p.ex=side==0?-o:side==1?W+o:rnd(W);p.ey=side==2?-o:side==3?H+o:rnd(H);
+    p.x=burst?rnd(W):p.ex;p.y=burst?rnd(H):p.ey;P.push(p);
+  }
+  P.length=n;
+}
 
-            const targetId = this.getAttribute('href').substring(1);
-            const targetElement = document.getElementById(targetId);
-
-            if (targetElement) {
-                targetElement.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        });
+function frame(now){
+  start=start||now;
+  const dt=Math.min(50,now-(prev||now));prev=now;
+  const age=now-start,intro=!burst&&age<3300;
+  // the whole scene leans toward the pointer, like a heavy 3D plate
+  if(!calm){
+    if(tpx<0){tpx=W/2;tpy=H/2}
+    tiltX+=((tpx/W-.5)*10-tiltX)*.05;tiltY+=((tpy/H-.5)*8-tiltY)*.05;
+    c.style.transform=`perspective(1100px) rotateX(${-tiltY}deg) rotateY(${tiltX}deg) scale(1.05)`;
+    const sh=`${-tiltX*3}px ${-tiltY*3}px`;
+    MSGS.forEach(m=>m.el.style.translate=sh);techEl.style.translate=sh;
+  }
+  x.clearRect(0,0,W,H);x.fillStyle='#eef1f8';
+  if(intro){
+    // 1) sparse dust fades in and drifts  2) it is drawn along curved paths into "def"  3) "def" tightens and trembles
+    const f=Math.min(1,Math.max(0,(age-1300)/1800)),clamp=v=>Math.min(1,Math.max(0,v)),
+      snap=1-.3*f,amp=f*(1+2.5*f),jx=(rnd(2)-1)*amp,jy=(rnd(2)-1)*amp,lit=Math.round(235+20*f),
+      nL=Math.min(P.length,Math.round(small.length*1.1));
+    x.fillStyle=`rgb(${lit},${lit},${Math.min(255,lit+6)})`;
+    for(let i=0;i<P.length;i++){
+      const p=P[i];
+      if(p.ap===undefined){p.ap=rnd(500);p.pl=100+rnd(900);p.pd=1100+rnd(800);p.al=.3+rnd(.7);
+        p.tw=.006+rnd(.012);p.dr=6+rnd(14);p.rx=Math.min(W+8,Math.max(-8,p.ex));p.ry=Math.min(H+8,Math.max(-8,p.ey));p.dw=.0003+rnd(.0007)}
+      const drift=a=>[p.rx+Math.sin(a*p.dw+p.f)*p.dr+Math.sin(a*p.dw*2.3+p.f*2)*p.dr*.4,
+                      p.ry+Math.cos(a*p.dw*1.2+p.f*3)*p.dr+Math.cos(a*p.dw*2.9+p.f)*p.dr*.4],
+        logo=i<nL,[sx,sy]=small[i%small.length],t=clamp((age-p.pl)/p.pd),e=t*t*(1.6-.6*t),
+        tgx=logo?W/2+(sx-W/2)*snap+jx+p.dx*.45:W/2,tgy=logo?H/2+(sy-H/2)*snap+jy+p.dy*.45:H/2;
+      let px,py;
+      if(t<=0)[px,py]=drift(age);
+      else{
+        const [qx,qy]=drift(p.pl),sx0=qx-W/2,sy0=qy-H/2,r=Math.hypot(sx0,sy0)*(1-e),g=Math.atan2(sy0,sx0)+e*(5+p.f*.4);
+        px=W/2+(tgx-W/2)*e+Math.cos(g)*r+Math.sin(age*.012+p.f)*.7*e;
+        py=H/2+(tgy-H/2)*e+Math.sin(g)*r+Math.cos(age*.012+p.f*2)*.7*e;
+      }
+      p.x=px;p.y=py;
+      const base=p.al*clamp((age-p.ap)/700)*(.7+.3*Math.sin(age*p.tw+p.f)),
+        alpha=logo?base+(1-base)*e:base*(1-e);
+      if(alpha<.02)continue;
+      const sz=p.s*.55+.3+(p.s*.25+.7)*e;
+      x.globalAlpha=alpha;x.fillRect(px,py,sz,sz);
     }
-});
+    x.globalAlpha=1;
+    requestAnimationFrame(frame);return;
+  }
+  if(!burst){burst=true;boom=now;for(const p of P){
+    const a=Math.atan2(p.y-H/2,p.x-W/2)+rnd(1.2)-.6,f=2.5+10*Math.pow(Math.random(),1.5);p.vx=Math.cos(a)*f;p.vy=Math.sin(a)*f}}
+  const since=now-boom;
+  // "def" swells past its size, then shrinks back while the page text slides in
+  const ease=v=>{v=Math.min(1,Math.max(0,v));return v*v*(3-2*v)},
+    zoom=boom?(since<350?.6+.8*(1-(1-since/350)**3):1.4-.4*ease((since-350)/450)):1;
+  if(!boom||since>650)document.body.classList.add('ready');
+  // scroll progress, smoothed
+  ss+=(Math.min(1,scrollY/(H*.3))-ss)*.1;
+  su+=(scrollY/H-su)*.1;
+  // scroll stages: about fades -> sphere forms the Docker logo -> explodes into the tech logos
+  const cA=Math.cos(now*.0007),sA=Math.sin(now*.0007),cB=Math.cos(.5+Math.sin(now*.0004)*.15),sB=Math.sin(.5+Math.sin(now*.0004)*.15);
+  const c1=v=>Math.min(1,Math.max(0,v)),rC=c1((su-7.15)/.9),wE=ease((su-8.9)/.5),qW=c1((su-9)/1.5),cd=.35*c1((su-7.2)/.3),cE=c1((su-7.1)/.3),reE=ease((su-10.55)/.5),gE=ease((su-12.15)/.5),dE=ease((su-13.75)/.5),codeUp=ease(c1((su-7.4)/.9))*H*.18,
+    ins1=16+34*(.5+.5*Math.sin(qW*9)),ins2=16+30*(.5+.5*Math.sin(qW*7+1.3)),hwO=Math.min(W*.42,520),hhO=Math.min(H*.34,300),
+    RB=[[hwO,hhO],[hwO-ins1,hhO-ins1],[hwO-ins1-ins2,hhO-ins1-ins2]];
+  const cl=v=>Math.min(1,Math.max(0,v)),sqE=ease((su-1.15)/.4),trE=ease((su-2.4)/.4),ptE=ease((su-3.8)/.4),dkE=ease((su-5.05)/.4),tE=ease((su-6.1)/.45),
+    SE=[sqE,trE,ptE],lgE=Math.max(sqE,trE,ptE,tE),act=SE.concat([dkE,tE,rC,wE,reE,gE,dE]).some(e=>e>0&&e<1)?3:1,
+    wf=Math.min(1-.55*Math.max(Math.max(sqE,trE,ptE)*(1-dkE),tE)-.3*dkE*(1-tE),1-.8*cE),
+    shown=cl((tE-.85)/.15)*(1-cl((su-7)/.15)),txt=cl((su-5.4)/.12)*(1-cl((su-5.9)/.15));
+  const CH=[7.1,8.8,10.5,12.1,13.7];let cur=-1;CH.forEach((v,j)=>{if(su>=v)cur=j});
+  navEl.classList.toggle('open',su>=7);navHome.classList.toggle('cur',su<7);nHist.classList.toggle('cur',su>=7);
+  subLis.forEach((li,j)=>li.classList.toggle('cur',j===cur));
+  const hl=W<700&&cur>=0?'History · '+CHN[cur]:'History';if(nHist.textContent!==hl)nHist.textContent=hl;
+  techEl.style.opacity=txt;tl.forEach(el=>el.style.opacity=shown);
+  const sp=ease(ss);
+  document.body.classList.toggle('away',ss>.12);
+  for(const m of MSGS){
+    const out=1-cl((su-m.c)/(m.d-m.c)),n=m.words.length;
+    m.words.forEach((el,i)=>{
+      const v=cl((su-m.a-(m.b-m.a)*.6*i/n)/((m.b-m.a)*.4))*out;
+      el.style.opacity=v;el.style.transform=`scale(${.82+.18*v})`;el.style.filter=v<1?`blur(${(1-v)*9}px)`:'';
+    });
+  }
+  x.fillStyle='#eef1f8';
+  const turn=Math.floor(now/3200),phase=now%3200/2200,spots=[def[turn*977%def.length],def[turn*3571%def.length]];
+  for(let i=0;i<P.length;i++){
+    const p=P[i];let [tx,ty]=def[i%def.length];
+    tx=W/2+(tx-W/2)*zoom;ty=H/2+(ty-H/2)*zoom;
+    p.pf=1;
+    if(sp>.001){ // on scroll the letters open up into a rotating sphere, seen in perspective
+      if(p.th===undefined){p.th=rnd(6.28);p.ph=Math.acos(1-2*rnd());p.rad=.8+rnd(.4)}
+      const R=Math.hypot(W,H)*.27*p.rad,ox=tx-W/2,oy=ty-H/2,
+        X=ox+(R*Math.sin(p.ph)*Math.cos(p.th)-ox)*sp,Y=oy+(R*Math.cos(p.ph)-oy)*sp,Z=R*Math.sin(p.ph)*Math.sin(p.th)*sp,
+        ay=sp*2.6+su*.4+now*.0006*sp,ax=.4*sp,x1=X*Math.cos(ay)+Z*Math.sin(ay),z1=-X*Math.sin(ay)+Z*Math.cos(ay),
+        y1=Y*Math.cos(ax)-z1*Math.sin(ax),z2=Y*Math.sin(ax)+z1*Math.cos(ax);
+      p.pf=1100/(1100+z2);
+      tx=W/2+x1*p.pf;ty=H/2+y1*p.pf;
+    }
+    for(let k=0;k<3;k++){ // then square -> triangle -> mouse pointer
+      const e=SE[k];
+      if(e>0){
+        let gx,gy,pfv=1;
+        if(k<2){ // cube and tetrahedron spin on their own, in perspective
+          const q=shape3[k],pt=q[i%q.length],x0=pt[0]*cA+pt[2]*sA,z0=pt[2]*cA-pt[0]*sA,y0=pt[1]*cB-z0*sB,z1=pt[1]*sB+z0*cB;
+          pfv=1100/(1100+z1);gx=x0*pfv;gy=y0*pfv;
+        }else{const pts=shapePts[2];[gx,gy]=pts[i%pts.length]}
+        const bs=Math.sin(Math.PI*e)*Math.hypot(W,H)*.4*p.rad;
+        tx+=(W/2+gx-tx)*e+Math.cos(p.th+k)*bs;ty+=(H/2+gy-ty)*e+Math.sin(p.th+k)*bs;p.pf+=(pfv-p.pf)*e}
+    }
+    if(dkE>0){ // smaller sphere that holds "Technologies I'm familiar with"
+      const R2=Math.min(W,H)*.34*p.rad,X=R2*Math.sin(p.ph)*Math.cos(p.th),Y=R2*Math.cos(p.ph),Z=R2*Math.sin(p.ph)*Math.sin(p.th),
+        a2=now*.0006+su*.3,xa=X*Math.cos(a2)+Z*Math.sin(a2),za=Z*Math.cos(a2)-X*Math.sin(a2),
+        yb=Y*Math.cos(.4)-za*Math.sin(.4),zb=Y*Math.sin(.4)+za*Math.cos(.4),pf2=1100/(1100+zb),
+        bs2=Math.sin(Math.PI*dkE)*Math.hypot(W,H)*.35*p.rad;
+      tx+=(W/2+xa*pf2-tx)*dkE+Math.cos(p.th+5)*bs2;ty+=(H/2+yb*pf2-ty)*dkE+Math.sin(p.th+5)*bs2;p.pf+=(pf2-p.pf)*dkE;
+    }
+    if(tE>0){ // bursts outward, then settles into the 12 logos
+      const j=i%12,[gx,gy]=logoPts[j][(i/12|0)%logoPts[j].length],bs=Math.sin(Math.PI*tE)*Math.hypot(W,H)*.4*p.rad;
+      tx+=(LP[j][0]+gx-tx)*tE+Math.cos(p.th)*bs;ty+=(LP[j][1]+gy-ty)*tE+Math.sin(p.th)*bs;p.pf+=(1-p.pf)*tE;
+    }
+    if(rC>0){ // the logos dissolve into a C program, typed out by the particles in reading order
+      const n=codeC.length,idx=i%n,[gx,gy]=codeC[idx],ci=ease(Math.min(1,Math.max(0,(rC*1.3-idx/n)/.3)));
+      tx+=(gx-tx)*ci;ty+=(gy-codeUp-ty)*ci;p.pf+=(1-p.pf)*ci;
+    }
+    if(wE>0){ // then boxes inside boxes that keep adjusting, plus one line of CSS
+      let gx,gy;
+      if(i%7===0){[gx,gy]=codeW[(i/7|0)%codeW.length]}
+      else{
+        const k=i%6<3?0:i%6<5?1:2,hw=Math.max(4,RB[k][0]),hh=Math.max(4,RB[k][1]),
+          rad=Math.min(hw,hh)*.92*(.5+.5*Math.sin(now*.0013+k*1.3))+.5,[bx,by]=rrPt(hw,hh,rad,(i*.6180339)%1);
+        gx=W/2+bx+p.dx;gy=H/2+by+p.dy;
+      }
+      const bw=Math.sin(Math.PI*wE)*Math.hypot(W,H)*.3*p.rad;
+      tx+=(gx-tx)*wE+Math.cos(p.th+8)*bw;ty+=(gy-ty)*wE+Math.sin(p.th+8)*bw;p.pf+=(1-p.pf)*wE;
+    }
+    if(reE>0){ // React: three spinning orbits, a nucleus and orbiting libraries
+      const m=i%12,a0=Math.min(W,H)*.28,b0=a0*.36;let gx,gy;
+      if(m<9){const k=m%3,u=((i*.6180339)%1)*6.2832+now*.0005,th=k*1.0472+now*.0002,ex=a0*Math.cos(u),ey=b0*Math.sin(u);
+        gx=W/2+ex*Math.cos(th)-ey*Math.sin(th);gy=cyG+ex*Math.sin(th)+ey*Math.cos(th)}
+      else{const j=(i/12|0)%6,rr=a0*.07*Math.sqrt((i*.7548777)%1),an=((i*.5698403)%1)*6.2832;
+        if(j<2){gx=W/2+Math.cos(an)*rr;gy=cyG+Math.sin(an)*rr}
+        else{const k=j-2,oa=now*.0006*(1+k*.25)+k*1.5708,sr=9*Math.sqrt((i*.7548777)%1);
+          gx=W/2+Math.cos(oa)*a0*1.15+Math.cos(an)*sr;gy=cyG+Math.sin(oa)*a0*.62+Math.sin(an)*sr}}
+      const bs=Math.sin(Math.PI*reE)*Math.hypot(W,H)*.3*p.rad;
+      tx+=(gx-tx)*reE+Math.cos(p.th+11)*bs;ty+=(gy-ty)*reE+Math.sin(p.th+11)*bs;p.pf+=(1-p.pf)*reE;
+    }
+    if(gE>0){ // Git branches with a spark for AI
+      const [gx,gy]=gitPts[i%gitPts.length],bs=Math.sin(Math.PI*gE)*Math.hypot(W,H)*.3*p.rad;
+      tx+=(gx-tx)*gE+Math.cos(p.th+14)*bs;ty+=(gy-ty)*gE+Math.sin(p.th+14)*bs;p.pf+=(1-p.pf)*gE;
+    }
+    if(dE>0){ // a DevOps pipeline with packets flowing through it
+      let gx,gy;
+      if(i%11===0){const u=((i*.381966)%1+now*.00028)%1;gx=pipeAxis[0]+(pipeAxis[2]-pipeAxis[0])*u;gy=pipeAxis[1]+(pipeAxis[3]-pipeAxis[1])*u}
+      else[gx,gy]=pipePts[i%pipePts.length];
+      const bs=Math.sin(Math.PI*dE)*Math.hypot(W,H)*.3*p.rad;
+      tx+=(gx-tx)*dE+Math.cos(p.th+17)*bs;ty+=(gy-ty)*dE+Math.sin(p.th+17)*bs;p.pf+=(1-p.pf)*dE;
+    }
+    // time runs slower for particles close to the pointer
+    const near=Math.max(0,1-Math.hypot(tx-mx,ty-my)/100),slow=1-near*.8;
+    p.t+=dt*slow;
+    if(calm){p.x=tx;p.y=ty}else{
+      const bx=tx,by=ty;
+      tx+=(Math.sin(p.t*p.w+p.f)+Math.sin(p.t*p.w*2.7+p.f*3)*.5)*p.r*wf;
+      ty+=(Math.cos(p.t*p.w*1.3+p.f*2)+Math.sin(p.t*p.w*3.1+p.f)*.5)*p.r*wf;
+      if(phase<1)for(const [cx,cy] of spots){
+        const q=Math.hypot(bx-cx,by-cy),k=1-q/90;
+        if(k>0){const v=Math.sin(q/13-phase*11)*k*Math.sin(Math.PI*phase)*13*slow;tx+=v*.6;ty+=v}
+      }
+      const T=5000+p.f*1300,cycle=p.t%T/1800;
+      if(cycle<1){const e=Math.sin(Math.PI*cycle)**2*(10+p.f*3)*wf,g=Math.floor(p.t/T)*2.4+p.f*5;tx+=Math.cos(g)*e;ty+=Math.sin(g)*e}
+      tx+=Math.cos(p.f*17)*near*36;ty+=Math.sin(p.f*17)*near*36;
+      const age2=boom?since:1e9,rush=(age2<1500?5:1)*act,damp=(age2<1500?.8:.84)**slow;
+      if(age2<100){p.vx*=1.1;p.vy*=1.1}
+      p.vx=(p.vx+(tx-p.x)*p.k*rush*slow)*damp;p.vy=(p.vy+(ty-p.y)*p.k*rush*slow)*damp;
+      p.x+=p.vx*slow;p.y+=p.vy*slow;
+    }
+    if(i>=nHome&&sp<.01)continue;
+    const lg=lgE,dz=Math.min(1,Math.max(.2,p.pf-.2)),sz=p.s*.75*p.pf;x.globalAlpha=(.9-.35*sp)*(1-cd)*dz*(i>=nHome?Math.min(1,sp*4):1);x.fillRect(p.x,p.y,sz,sz);
+  }
+  // small particle arrow under "def", fades away as the page scrolls
+  const aa2=(boom?ease((since-750)/500):1)*(1-ease(ss*5));
+  if(aa2>.01){
+    x.fillStyle='#b4bbcc';x.globalAlpha=aa2*.85;
+    const bob=calm?0:Math.sin(now/450)*4;
+    for(const [ax,ay] of arrow)x.fillRect(ax+(rnd()-.5)*.6,ay+bob+(rnd()-.5)*.6,1.4,1.4);
+  }
+  x.globalAlpha=1;
+  requestAnimationFrame(frame);
+}
 
-
+navHome.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})});
+nHist.addEventListener('click',e=>{e.preventDefault();scrollTo({top:7.3*innerHeight,behavior:'smooth'})});
+subLis.forEach((li,j)=>li.addEventListener('click',()=>scrollTo({top:[7.3,9,10.7,12.3,13.9][j]*innerHeight,behavior:'smooth'})));
+addEventListener('pointermove',e=>{mx=tpx=e.clientX;my=tpy=e.clientY});
+addEventListener('pointerdown',e=>{mx=tpx=e.clientX;my=tpy=e.clientY});
+addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')mx=my=-999});
+addEventListener('pointercancel',()=>mx=my=-999);
+addEventListener('resize',()=>{if(innerWidth!==W)build()});
+Promise.race([Promise.all([document.fonts.load('600 16px Poppins'),document.fonts.load('100px "Patrick Hand"')]),new Promise(r=>setTimeout(r,1500))])
+  .catch(()=>{}).then(()=>{build();requestAnimationFrame(frame)});
 </script>
-<footer>
-    <div class="copyright">
-        &copy; This website was completely developed by <span>Diya El Fadhil P H</span>.
-    </div>
-</footer>
 </body>
 </html>
