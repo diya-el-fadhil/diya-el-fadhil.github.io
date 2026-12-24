@@ -33,7 +33,7 @@ nav{transform:translate(calc(-100% - 40px),-50%)}
 @media(prefers-reduced-motion:reduce){.ui{transition:none}}
 .msg{position:fixed;left:0;right:0;max-width:34em;margin:0 auto;padding:0 28px;text-align:center;pointer-events:none;z-index:1;text-shadow:0 0 10px var(--bg);font-size:clamp(1rem,2.1vw,1.45rem)}
 .mid,.low{top:50%;transform:translateY(-50%)}
-#m5,#m7,#m8,#m9,#m10,#m11{top:67%}
+#m5,#m7,#m8,#m9,#m10,#mh{top:67%}
 .msg{text-shadow:0 0 6px var(--bg),0 0 16px var(--bg),0 0 28px var(--bg)}
 #m1{font-weight:600}
 .msg .w,#tech .w{display:inline-block;opacity:0;will-change:opacity,transform,filter}
@@ -80,19 +80,46 @@ body.contact .orb{display:block}
 .orb span{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:6px;font-size:.78rem;color:var(--ink);white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none;text-shadow:0 0 8px var(--bg)}
 .orb:hover span,.orb:focus-visible span{opacity:1}
 @media(hover:none){.orb span{opacity:.75}}
+#hnav{position:fixed;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;justify-content:center;align-items:center;gap:10px;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+body.hist #hnav{opacity:1;visibility:visible}
+#hnav button{font:inherit;font-size:1.5rem;line-height:1;color:var(--ink);background:none;border:0;padding:4px 14px;cursor:pointer}
+#hnav button:disabled{opacity:.2;cursor:default}
+#hDots i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mute);margin:0 4px;opacity:.5;transition:transform .3s,opacity .3s,background .3s}
+#hDots i.cur{background:var(--ink);opacity:1;transform:scale(1.5)}
+#cform{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);width:min(92vw,520px);box-sizing:border-box;z-index:4;padding:14px;border-radius:20px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);display:flex;flex-direction:column;gap:10px;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+body.contact #cform{opacity:1;visibility:visible}
+#cform .cTop,#cform .cBot{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.8rem;color:var(--mute)}
+#cmsg{width:100%;box-sizing:border-box;min-height:110px;resize:none;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(0,0,0,.18);color:var(--ink);font:inherit;font-size:.95rem;padding:12px;outline:none;-webkit-user-select:text;user-select:text}
+#cmsg:focus{border-color:rgba(127,178,255,.7)}
+.cbtn{font:inherit;font-size:.82rem;border-radius:99px;padding:8px 16px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:var(--ink);cursor:pointer;white-space:nowrap}
+.cbtn:disabled{opacity:.4;cursor:not-allowed}
+#gsign svg{width:14px;height:14px;margin-right:6px;vertical-align:-2px}
+html[data-theme=light] #cform{background:rgba(255,255,255,.55);border-color:rgba(0,0,0,.12)}
+html[data-theme=light] #cmsg{background:rgba(255,255,255,.7);border-color:rgba(0,0,0,.14)}
+html[data-theme=light] .cbtn{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.18)}
+.orb{width:56px;height:56px;margin:-28px 0 0 -28px}
+@media(max-width:699px){nav a{font-size:.85rem;padding:5px 9px 5px 19px}nav a.cur::before{left:8px}#hnav{bottom:calc(70px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:699px){nav.ui{display:block;left:0;right:0;width:100%;height:46px;margin:0;padding:0;overflow:hidden}
+nav a{position:absolute;left:50%;top:6px;margin:0;padding:6px 14px;white-space:nowrap;font-size:.9rem;transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .55s,opacity .55s,color .3s}
+nav a.cur::before{display:none}}
 </style>
 </head>
 <body>
 <canvas aria-hidden="true"></canvas>
 <header class="ui" id="me"><strong>Diya El Fadhil</strong><span>DevOps Engineer</span><span class="lk"><a href="https://www.linkedin.com/in/diya-el-fadhil" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/diya-el-fadhil" target="_blank" rel="noopener">GitHub</a></span></header>
-<nav class="ui" aria-label="Main"><a id="nHome" href="#home" class="cur">Home</a><a id="nHist" href="#history">History</a><ul id="sub"><li>C</li><li>HTML, CSS &amp; JavaScript</li><li>React</li><li>Git &amp; AI</li><li>DevOps</li></ul><a id="nContact" href="#contact">Contact</a><a id="nMore" href="#more">More</a></nav>
+<nav class="ui" aria-label="Main"><a id="nHome" href="#home" class="cur">Home</a><a id="nHist" href="#history">History</a><ul id="sub"><li>C</li><li>HTML, CSS &amp; JavaScript</li><li>React</li><li>Git &amp; AI</li><li>DevOps</li></ul><a id="nTools" href="#tools">Tools</a><a id="nContact" href="#contact">Contact</a><a id="nMore" href="#more">More</a></nav>
 <p class="ui" id="tag">I build things for the web.</p>
 <h1 class="sr">Diya El Fadhil’s portfolio</h1>
-<div class="msg mid" id="m11">That’s the story so far. If it sounds like a place you’d like to be part of, say hello.</div>
-<a class="orb" href="https://www.instagram.com/_.d_e_f._" target="_blank" rel="noopener" aria-label="Instagram"><span>Instagram</span></a>
-<a class="orb" href="https://www.linkedin.com/in/diya-el-fadhil" target="_blank" rel="noopener" aria-label="LinkedIn"><span>LinkedIn</span></a>
-<a class="orb" href="https://github.com/diya-el-fadhil" target="_blank" rel="noopener" aria-label="GitHub"><span>GitHub</span></a>
+<div class="msg mid" id="mh">Every skill I picked up became a small world of its own. Slide sideways to visit them, one by one.</div>
+<div id="hnav"><button id="hPrev" aria-label="Previous">‹</button><span id="hDots"><i></i><i></i><i></i><i></i><i></i><i></i></span><button id="hNext" aria-label="Next">›</button></div>
+<div id="cform"><div class="cTop"><span>Say hello</span><button id="gsign" class="cbtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg><span>Sign in with Google</span></button></div>
+<textarea id="cmsg" rows="4" placeholder="Send me a message…" aria-label="Your message"></textarea>
+<div class="cBot"><span id="cnote">Sign in with Google to send</span><button id="csend" class="cbtn" type="button" disabled>Send</button></div></div>
+<a class="orb" href="https://www.instagram.com/_.d_e_f._" aria-label="Instagram"><span>Instagram</span></a>
+<a class="orb" href="https://www.linkedin.com/in/diya-el-fadhil" aria-label="LinkedIn"><span>LinkedIn</span></a>
+<a class="orb" href="https://github.com/diya-el-fadhil" aria-label="GitHub"><span>GitHub</span></a>
 <a class="orb" href="mailto:hello@example.com" aria-label="Email"><span>Email</span></a>
+<a class="orb" href="https://wa.me/" aria-label="WhatsApp"><span>WhatsApp</span></a>
 <div class="msg mid" id="m10">Page not found. This part of the story is still being written.</div>
 <div id="tools">
 <button id="snd" class="tbtn ui off" role="switch" aria-checked="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span class="lbl">Sound</span><span class="trk"><i></i></span></button>
@@ -113,24 +140,23 @@ body.contact .orb{display:block}
 <script>
 const c=document.querySelector('canvas'),x=c.getContext('2d'),
 calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const MSGS=[['m1',1],['m2',2],['m3',3],['m4',4],['m5',5],['m6',6],['m7',7],['m8',8],['m9',9],['tech',10],['m11',12],['m10',14]].map(([id,step])=>{
+const MSGS=[['m1',1],['m2',2],['m3',3],['m4',4],['mh',5],['m5',6],['m6',7],['m7',8],['m8',9],['m9',10],['tech',11],['m10',15]].map(([id,step])=>{
   const el=document.getElementById(id);
   el.innerHTML=el.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
   return {el,step,mp:0,sc:0,words:[...el.querySelectorAll('.w')]};
 });
-const orbEls=[...document.querySelectorAll('.orb')];
-orbEls.forEach((el,j)=>{el.addEventListener('pointerenter',()=>orbHover=j);el.addEventListener('pointerleave',()=>orbHover=-1)});
-const PALD=['#eef1f8','#7fb2ff','#ff7a45','#4aa3ff','#ffd84a','#7ee787','#61dafb','#a8efff','#f05033','#c4a1ff','#2dd4bf','#ffb84a','#9bb8ff','#c9a5ff','#8fe3ff','#ff6b6b','#fff4d6','#ffb347','#ff6a3d','#ff5a9e'];
-const PALL=['#1b1f2a','#2563eb','#e8591a','#1d6fe0','#c28a00','#1f9d3a','#0891b2','#0e7490','#d93a1d','#7c3aed','#0d9488','#d97706','#4f6fe8','#8b5cf6','#0284c7','#e11d48','#7c2d12','#c2410c','#9a3412','#e11d74'];
+const orbEls=[...document.querySelectorAll('.orb')],cfEl=document.getElementById('cform'),COLW=4;
+const PALD=['#eef1f8','#7fb2ff','#ff7a45','#4aa3ff','#ffd84a','#7ee787','#61dafb','#a8efff','#f05033','#c4a1ff','#2dd4bf','#ffb84a','#9bb8ff','#c9a5ff','#8fe3ff','#ff6b6b','#fff4d6','#ffb347','#ff6a3d','#ff5a9e','#25d366'];
+const PALL=['#1b1f2a','#2563eb','#e8591a','#1d6fe0','#c28a00','#1f9d3a','#0891b2','#0e7490','#d93a1d','#7c3aed','#0d9488','#d97706','#4f6fe8','#8b5cf6','#0284c7','#e11d48','#7c2d12','#c2410c','#9a3412','#e11d74','#16a34a'];
 const ICONS={"kubernetes":["M10.204 14.35l.007.01-.999 2.413a5.171 5.171 0 0 1-2.075-2.597l2.578-.437.004.005a.44.44 0 0 1 .484.606zm-.833-2.129a.44.44 0 0 0 .173-.756l.002-.011L7.585 9.7a5.143 5.143 0 0 0-.73 3.255l2.514-.725.002-.009zm1.145-1.98a.44.44 0 0 0 .699-.337l.01-.005.15-2.62a5.144 5.144 0 0 0-3.01 1.442l2.147 1.523.004-.002zm.76 2.75l.723.349.722-.347.18-.78-.5-.623h-.804l-.5.623.179.779zm1.5-3.095a.44.44 0 0 0 .7.336l.008.003 2.134-1.513a5.188 5.188 0 0 0-2.992-1.442l.148 2.615.002.001zm10.876 5.97l-5.773 7.181a1.6 1.6 0 0 1-1.248.594l-9.261.003a1.6 1.6 0 0 1-1.247-.596l-5.776-7.18a1.583 1.583 0 0 1-.307-1.34L2.1 5.573c.108-.47.425-.864.863-1.073L11.305.513a1.606 1.606 0 0 1 1.385 0l8.345 3.985c.438.209.755.604.863 1.073l2.062 8.955c.108.47-.005.963-.308 1.34zm-3.289-2.057c-.042-.01-.103-.026-.145-.034-.174-.033-.315-.025-.479-.038-.35-.037-.638-.067-.895-.148-.105-.04-.18-.165-.216-.216l-.201-.059a6.45 6.45 0 0 0-.105-2.332 6.465 6.465 0 0 0-.936-2.163c.052-.047.15-.133.177-.159.008-.09.001-.183.094-.282.197-.185.444-.338.743-.522.142-.084.273-.137.415-.242.032-.024.076-.062.11-.089.24-.191.295-.52.123-.736-.172-.216-.506-.236-.745-.045-.034.027-.08.062-.111.088-.134.116-.217.23-.33.35-.246.25-.45.458-.673.609-.097.056-.239.037-.303.033l-.19.135a6.545 6.545 0 0 0-4.146-2.003l-.012-.223c-.065-.062-.143-.115-.163-.25-.022-.268.015-.557.057-.905.023-.163.061-.298.068-.475.001-.04-.001-.099-.001-.142 0-.306-.224-.555-.5-.555-.275 0-.499.249-.499.555l.001.014c0 .041-.002.092 0 .128.006.177.044.312.067.475.042.348.078.637.056.906a.545.545 0 0 1-.162.258l-.012.211a6.424 6.424 0 0 0-4.166 2.003 8.373 8.373 0 0 1-.18-.128c-.09.012-.18.04-.297-.029-.223-.15-.427-.358-.673-.608-.113-.12-.195-.234-.329-.349-.03-.026-.077-.062-.111-.088a.594.594 0 0 0-.348-.132.481.481 0 0 0-.398.176c-.172.216-.117.546.123.737l.007.005.104.083c.142.105.272.159.414.242.299.185.546.338.743.522.076.082.09.226.1.288l.16.143a6.462 6.462 0 0 0-1.02 4.506l-.208.06c-.055.072-.133.184-.215.217-.257.081-.546.11-.895.147-.164.014-.305.006-.48.039-.037.007-.09.02-.133.03l-.004.002-.007.002c-.295.071-.484.342-.423.608.061.267.349.429.645.365l.007-.001.01-.003.129-.029c.17-.046.294-.113.448-.172.33-.118.604-.217.87-.256.112-.009.23.069.288.101l.217-.037a6.5 6.5 0 0 0 2.88 3.596l-.09.218c.033.084.069.199.044.282-.097.252-.263.517-.452.813-.091.136-.185.242-.268.399-.02.037-.045.095-.064.134-.128.275-.034.591.213.71.248.12.556-.007.69-.282v-.002c.02-.039.046-.09.062-.127.07-.162.094-.301.144-.458.132-.332.205-.68.387-.897.05-.06.13-.082.215-.105l.113-.205a6.453 6.453 0 0 0 4.609.012l.106.192c.086.028.18.042.256.155.136.232.229.507.342.84.05.156.074.295.145.457.016.037.043.09.062.129.133.276.442.402.69.282.247-.118.341-.435.213-.71-.02-.039-.045-.096-.065-.134-.083-.156-.177-.261-.268-.398-.19-.296-.346-.541-.443-.793-.04-.13.007-.21.038-.294-.018-.022-.059-.144-.083-.202a6.499 6.499 0 0 0 2.88-3.622c.064.01.176.03.213.038.075-.05.144-.114.28-.104.266.039.54.138.87.256.154.06.277.128.448.173.036.01.088.019.13.028l.009.003.007.001c.297.064.584-.098.645-.365.06-.266-.128-.537-.423-.608zM16.4 9.701l-1.95 1.746v.005a.44.44 0 0 0 .173.757l.003.01 2.526.728a5.199 5.199 0 0 0-.108-1.674A5.208 5.208 0 0 0 16.4 9.7zm-4.013 5.325a.437.437 0 0 0-.404-.232.44.44 0 0 0-.372.233h-.002l-1.268 2.292a5.164 5.164 0 0 0 3.326.003l-1.27-2.296h-.01zm1.888-1.293a.44.44 0 0 0-.27.036.44.44 0 0 0-.214.572l-.003.004 1.01 2.438a5.15 5.15 0 0 0 2.081-2.615l-2.6-.44-.004.005z",24],"docker":["M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z",24],"azure":["M43.983 4.653a5.911 5.911 0 015.6 4.022l35.91 106.396a5.911 5.911 0 01-5.603 7.802h41.38a5.917 5.917 0 004.8-2.465 5.909 5.909 0 00.798-5.34L90.961 8.672a5.91 5.91 0 00-5.602-4.022zm-1.336.478a5.92 5.92 0 00-5.61 4.029L1.132 115.55a5.91 5.91 0 005.6 7.8h28.893c1.239 0 2.446-.41 3.452-1.113a5.923 5.923 0 002.157-2.916l7.019-20.71-13.411-12.857c-.246-.273-1.353-2.274-.369-4.002 1.108-1.659 2.955-1.659 2.955-1.659h17.285l9.074-26.145L48.274 8.321c-.042-.205-.914-1.365-2.281-2.28-1.37-.915-3.345-.909-3.345-.909zm-4.88 75.74a2.724 2.724 0 00-1.86 4.718l37.83 35.31c1.101 1.03 2.502 1.631 4.007 1.631 0 0 1.282.068 2.055-.033 1.817-.273 3.525-1.768 4.09-2.39 1.457-1.939.794-4.95.794-4.95l-11.45-34.28z",128],"azuredevops":["M120.89 28.445v69.262l-28.445 23.324-44.09-16.07v15.93L23.395 88.25l72.746 5.688V31.574ZM96.64 31.93 55.82 7.11v16.285L18.348 34.418 7.109 48.852v32.785l16.075 7.11V46.718Zm0 0",128],"terraform":["M1.44 0v7.575l6.561 3.79V3.787zm21.12 4.227l-6.561 3.791v7.574l6.56-3.787zM8.72 4.23v7.575l6.561 3.787V8.018zm0 8.405v7.575L15.28 24v-7.578z",24],"helm":["M12.337 0c-.475 0-.861 1.016-.861 2.269 0 .527.069 1.011.183 1.396a8.514 8.514 0 0 0-3.961 1.22 5.229 5.229 0 0 0-.595-1.093c-.606-.866-1.34-1.436-1.79-1.43a.381.381 0 0 0-.217.066c-.39.273-.123 1.326.596 2.353.267.381.559.705.84.948a8.683 8.683 0 0 0-1.528 1.716h1.734a7.179 7.179 0 0 1 5.381-2.421 7.18 7.18 0 0 1 5.382 2.42h1.733a8.687 8.687 0 0 0-1.32-1.53c.35-.249.735-.643 1.078-1.133.719-1.027.986-2.08.596-2.353a.382.382 0 0 0-.217-.065c-.45-.007-1.184.563-1.79 1.43a4.897 4.897 0 0 0-.676 1.325 8.52 8.52 0 0 0-3.899-1.42c.12-.39.193-.887.193-1.429 0-1.253-.386-2.269-.862-2.269zM1.624 9.443v5.162h1.358v-1.968h1.64v1.968h1.357V9.443H4.62v1.838H2.98V9.443zm5.912 0v5.162h3.21v-1.108H8.893v-.95h1.64v-1.142h-1.64v-.84h1.853V9.443zm4.698 0v5.162h3.218v-1.362h-1.86v-3.8zm4.706 0v5.162h1.364v-2.643l1.357 1.225 1.35-1.232v2.65h1.365V9.443h-.614l-2.1 1.914-2.109-1.914zm-11.82 7.28a8.688 8.688 0 0 0 1.412 1.548 5.206 5.206 0 0 0-.841.948c-.719 1.027-.985 2.08-.596 2.353.39.273 1.289-.338 2.007-1.364a5.23 5.23 0 0 0 .595-1.092 8.514 8.514 0 0 0 3.961 1.219 5.01 5.01 0 0 0-.183 1.396c0 1.253.386 2.269.861 2.269.476 0 .862-1.016.862-2.269 0-.542-.072-1.04-.193-1.43a8.52 8.52 0 0 0 3.9-1.42c.121.4.352.865.675 1.327.719 1.026 1.617 1.637 2.007 1.364.39-.273.123-1.326-.596-2.353-.343-.49-.727-.885-1.077-1.135a8.69 8.69 0 0 0 1.202-1.36h-1.771a7.174 7.174 0 0 1-5.227 2.252 7.174 7.174 0 0 1-5.226-2.252z",24],"git":["M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z",24],"linux":["M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z",24],"kafka":["M9.71 2.136a1.43 1.43 0 0 0-2.047 0h-.007a1.48 1.48 0 0 0-.421 1.042c0 .41.161.777.422 1.039l.007.007c.257.264.616.426 1.019.426.404 0 .766-.162 1.027-.426l.003-.007c.261-.262.421-.629.421-1.039 0-.408-.159-.777-.421-1.042H9.71zM8.683 22.295c.404 0 .766-.167 1.027-.429l.003-.008c.261-.261.421-.631.421-1.036 0-.41-.159-.778-.421-1.044H9.71a1.42 1.42 0 0 0-1.027-.432 1.4 1.4 0 0 0-1.02.432h-.007c-.26.266-.422.634-.422 1.044 0 .406.161.775.422 1.036l.007.008c.258.262.617.429 1.02.429zm7.89-4.462c.359-.096.683-.33.882-.684l.027-.052a1.47 1.47 0 0 0 .114-1.067 1.454 1.454 0 0 0-.675-.896l-.021-.014a1.425 1.425 0 0 0-1.078-.132c-.36.091-.684.335-.881.686-.2.349-.241.75-.146 1.119.099.363.33.691.675.896h.002c.346.203.737.239 1.101.144zm-6.405-7.342a2.083 2.083 0 0 0-1.485-.627c-.58 0-1.103.242-1.482.627-.378.385-.612.916-.612 1.507s.233 1.124.612 1.514a2.08 2.08 0 0 0 2.967 0c.379-.39.612-.923.612-1.514s-.233-1.122-.612-1.507zm-.835-2.51c.843.141 1.6.552 2.178 1.144h.004c.092.093.182.196.265.299l1.446-.851a3.176 3.176 0 0 1-.047-1.808 3.149 3.149 0 0 1 1.456-1.926l.025-.016a3.062 3.062 0 0 1 2.345-.306c.77.21 1.465.721 1.898 1.482v.002c.431.757.518 1.626.313 2.408a3.145 3.145 0 0 1-1.456 1.928l-.198.118h-.02a3.095 3.095 0 0 1-2.154.201 3.127 3.127 0 0 1-1.514-.944l-1.444.848a4.162 4.162 0 0 1 0 2.879l1.444.846c.413-.47.939-.789 1.514-.944a3.041 3.041 0 0 1 2.371.319l.048.023v.002a3.17 3.17 0 0 1 1.408 1.906 3.215 3.215 0 0 1-.313 2.405l-.026.053-.003-.005a3.147 3.147 0 0 1-1.867 1.436 3.096 3.096 0 0 1-2.371-.318v-.006a3.156 3.156 0 0 1-1.456-1.927 3.175 3.175 0 0 1 .047-1.805l-1.446-.848a3.905 3.905 0 0 1-.265.294l-.004.005a3.938 3.938 0 0 1-2.178 1.138v1.699a3.09 3.09 0 0 1 1.56.862l.002.004c.565.572.914 1.368.914 2.243 0 .873-.35 1.664-.914 2.239l-.002.009a3.1 3.1 0 0 1-2.21.931 3.1 3.1 0 0 1-2.206-.93h-.002v-.009a3.186 3.186 0 0 1-.916-2.239c0-.875.35-1.672.916-2.243v-.004h.002a3.1 3.1 0 0 1 1.558-.862v-1.699a3.926 3.926 0 0 1-2.176-1.138l-.006-.005a4.098 4.098 0 0 1-1.173-2.874c0-1.122.452-2.136 1.173-2.872h.006a3.947 3.947 0 0 1 2.176-1.144V6.289a3.137 3.137 0 0 1-1.558-.864h-.002v-.004a3.192 3.192 0 0 1-.916-2.243c0-.871.35-1.669.916-2.243l.002-.002A3.084 3.084 0 0 1 8.683 0c.861 0 1.641.355 2.21.932v.002h.002c.565.574.914 1.372.914 2.243 0 .876-.35 1.667-.914 2.243l-.002.005a3.142 3.142 0 0 1-1.56.864v1.692zm8.121-1.129l-.012-.019a1.452 1.452 0 0 0-.87-.668 1.43 1.43 0 0 0-1.103.146h.002c-.347.2-.58.529-.677.896-.095.365-.054.768.146 1.119l.007.009c.2.347.519.579.874.673.357.103.755.059 1.098-.144l.019-.009a1.47 1.47 0 0 0 .657-.885 1.493 1.493 0 0 0-.141-1.118",24],"mongodb":["M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z",24],"redis":["M22.71 13.145c-1.66 2.092-3.452 4.483-7.038 4.483-3.203 0-4.397-2.825-4.48-5.12.701 1.484 2.073 2.685 4.214 2.63 4.117-.133 6.94-3.852 6.94-7.239 0-4.05-3.022-6.972-8.268-6.972-3.752 0-8.4 1.428-11.455 3.685C2.59 6.937 3.885 9.958 4.35 9.626c2.648-1.904 4.748-3.13 6.784-3.744C8.12 9.244.886 17.05 0 18.425c.1 1.261 1.66 4.648 2.424 4.648.232 0 .431-.133.664-.365a100.49 100.49 0 0 0 5.54-6.765c.222 3.104 1.748 6.898 6.014 6.898 3.819 0 7.604-2.756 9.33-8.965.2-.764-.73-1.361-1.261-.73zm-4.349-5.013c0 1.959-1.926 2.922-3.685 2.922-.941 0-1.664-.247-2.235-.568 1.051-1.592 2.092-3.225 3.21-4.973 1.972.334 2.71 1.43 2.71 2.619z",24],"elasticsearch":["M13.394 0C8.683 0 4.609 2.716 2.644 6.667h15.641a4.77 4.77 0 0 0 3.073-1.11c.446-.375.864-.785 1.247-1.243l.001-.002A11.974 11.974 0 0 0 13.394 0zM1.804 8.889a12.009 12.009 0 0 0 0 6.222h14.7a3.111 3.111 0 1 0 0-6.222zm.84 8.444C4.61 21.283 8.684 24 13.395 24c3.701 0 7.011-1.677 9.212-4.312l-.001-.002a9.958 9.958 0 0 0-1.247-1.243 4.77 4.77 0 0 0-3.073-1.11z",24]},
   KEYS=['kubernetes','docker','azure','azuredevops','terraform','helm','git','linux','kafka','mongodb','redis','elasticsearch'],
   NAMES=['Kubernetes','Docker','Microsoft Azure','Azure DevOps','Terraform','Helm','Git','Linux','Apache Kafka','MongoDB','Redis','Elasticsearch'],
-  techEl=document.getElementById('tech'),navEl=document.querySelector('nav'),navHome=document.getElementById('nHome'),nHist=document.getElementById('nHist'),nMore=document.getElementById('nMore'),nContact=document.getElementById('nContact'),
-  subLis=[...document.querySelectorAll('#sub li')],CHN=['C','HTML, CSS & JavaScript','React','Git & AI','DevOps'],
+  techEl=document.getElementById('tech'),navEl=document.querySelector('nav'),navHome=document.getElementById('nHome'),nHist=document.getElementById('nHist'),nMore=document.getElementById('nMore'),nContact=document.getElementById('nContact'),nTools=document.getElementById('nTools'),
+  subLis=[...document.querySelectorAll('#sub li')],CHN=['C','HTML, CSS & JavaScript','React','Git & AI','DevOps'],CHS=['C','Web','React','Git & AI','DevOps'],
 
   tl=NAMES.map(n=>{const d=document.createElement('div');d.className='tl';d.textContent=n;document.body.appendChild(d);return d});
 var lastMove=0,magnet=true,light=false,sudoOn=false,sudoA=0,sudoStart=0,sudoLast=0,keyBuf='',sudoFrame=[[0,0]],sudoText=[[0,0]];
-let contactPts=[],orbT=[0,3.1416,1.5708,4.7124],orbHover=-1,OX=[0,0,0,0],OY=[0,0,0,0],OP=[1,1,1,1],step=0,suFrom=0,suTo=0,tStart=-1e4,tDur=1500,stepT=1,sparkPts=[[0,0]],four04=[[0,0]],PX=new Float32Array(0),PY=PX,PS=PX,PA=PX,PC=new Uint8Array(0),cyG=0,gitPts=[[0,0]],pipePts=[[0,0]],pipeAxis=[0,0,0,0],codeC=[[0,0]],codeW=[[0,0]],shape3=[],su=0,nHome=0,shapePts=[],logoPts=[],LP=[],tiltX=0,tiltY=0,tpx=-1,tpy=-1,ss=0,arrow=[],W,H,P=[],def,small,start=0,prev=0,burst=calm,mx=-999,my=-999,boom=0;
+let contactPts=[],orbT=[0,3.1416,1.5708,4.7124,.8],orbHover=-1,OX=[0,0,0,0,0],OY=[0,0,0,0,0],OP=[1,1,1,1,1],LGX=[0,0,0,0,0],LGY=0,logoB=[0,0,0,0,0],LC=[19,3,0,11,20],snowT0=0,snowK=0,snowWas=false,pileA=0,navSec=-1,navMob=false,topH=[],floorH=[],topN=0,box={x0:0,x1:0,y0:0},ball=null,lastMX=0,lastMT=0,wipeV=0,tk=1,step=0,suFrom=0,suTo=0,tStart=-1e4,tDur=1500,stepT=1,sparkPts=[[0,0]],four04=[[0,0]],PX=new Float32Array(0),PY=PX,PS=PX,PA=PX,PC=new Uint8Array(0),cyG=0,gitPts=[[0,0]],pipePts=[[0,0]],pipeAxis=[0,0,0,0],codeC=[[0,0]],codeW=[[0,0]],shape3=[],su=0,nHome=0,shapePts=[],logoPts=[],LP=[],tiltX=0,tiltY=0,tpx=-1,tpy=-1,ss=0,arrow=[],W,H,P=[],def,small,start=0,prev=0,burst=calm,mx=-999,my=-999,boom=0;
 const rnd=(a=1)=>Math.random()*a;
 function word(str,cy,size,face='700 #px "Space Grotesk",sans-serif',step,thick=.04){
   const o=document.createElement('canvas');o.width=W;o.height=H;
@@ -149,6 +175,7 @@ function word(str,cy,size,face='700 #px "Space Grotesk",sans-serif',step,thick=.
 }
 
 Object.assign(ICONS,{"instagram":["M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077",24],"linkedin":["M116 3H12a8.91 8.91 0 00-9 8.8v104.42a8.91 8.91 0 009 8.78h104a8.93 8.93 0 009-8.81V11.77A8.93 8.93 0 00116 3zM39.17 107H21.06V48.73h18.11zm-9-66.21a10.5 10.5 0 1110.49-10.5 10.5 10.5 0 01-10.54 10.48zM107 107H88.89V78.65c0-6.75-.12-15.44-9.41-15.44s-10.87 7.36-10.87 15V107H50.53V48.73h17.36v8h.24c2.42-4.58 8.32-9.41 17.13-9.41C103.6 47.28 107 59.35 107 75z",128],"github":["M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12",24],"mail":["M3 5h18v14H3z M3.5 6l8.5 7 8.5-7",24,"s"]});
+Object.assign(ICONS,{whatsapp:["M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z", 24]});
 Object.assign(ICONS,{square:['M3 3H21V21H3Z',24,'s'],triangle:['M12 3.5L21.5 20H2.5Z',24,'s'],
   pointer:['M5 3L5 20L9.2 15.8L12.2 22L14.8 20.8L11.9 14.7L18 14.7Z',24]});
 function monoPts(lines,px,cx,cy){ // code text as points, ordered line by line, left to right
@@ -250,7 +277,8 @@ function build(){
     for(let j=0;j<3;j++){g.beginPath();g.arc(sx0+20+j*18,sy0+15,5,0,6.29);g.fill()}});
   sudoText=monoPts(['$ sudo deploy --idea','[sudo] password for diya: ********','Access granted.','[ ok ] curiosity.service running','[ ok ] learning.service  running','[ ok ] coffee.service    running'],
     Math.max(11,Math.min(20,tw*.86/(35*.6))),W/2,sy0+30+(th-30)/2);
-  contactPts=['instagram','linkedin','github','mail'].map(k=>iconPts(k,Math.min(W,H)*.15,1));
+  contactPts=['instagram','linkedin','github','mail','whatsapp'].map(k=>iconPts(k,40,1));
+  floorH=new Array(Math.ceil(W/COLW)+3).fill(0);topH=[];
   shapePts=['square','triangle','pointer'].map(k=>iconPts(k,Math.min(W,H)*.52,2));
   nHome=Math.min(def.length,W<700?3200:6000);const n=nHome+(W<700?1800:3500);
   while(P.length<n){
@@ -272,7 +300,8 @@ function frame(now){
   if(!calm){
     if(tpx<0){tpx=W/2;tpy=H/2}
     tiltX+=((tpx/W-.5)*10-tiltX)*.05;tiltY+=((tpy/H-.5)*8-tiltY)*.05;
-    c.style.transform=`perspective(1100px) rotateX(${-tiltY}deg) rotateY(${tiltX}deg) scale(1.05)`;
+    tk+=((step===13?0:1)-tk)*.08;
+    c.style.transform=`perspective(1100px) rotateX(${-tiltY*tk}deg) rotateY(${tiltX*tk}deg) scale(${1+.05*tk})`;
     const sh=`${-tiltX*3}px ${-tiltY*3}px`;
     MSGS.forEach(m=>m.el.style.translate=sh);techEl.style.translate=sh;
   }
@@ -321,28 +350,50 @@ function frame(now){
   // scroll stages: about fades -> sphere forms the Docker logo -> explodes into the tech logos
   const cA=Math.cos(now*.0007),sA=Math.sin(now*.0007),cB=Math.cos(.5+Math.sin(now*.0004)*.15),sB=Math.sin(.5+Math.sin(now*.0004)*.15);
   const c1=v=>Math.min(1,Math.max(0,v)),cl=c1,
-    sqE=ease(su-1),trE=ease(su-2),ptE=ease(su-3),
-    rC=c1(su-4),codeUp=ease(c1((su-4.3)/.7))*H*.18,cE=c1((su-4)/.3),
-    wE=ease(su-5),reE=ease(su-6),gE=ease(su-7),dE=ease(su-8),dkE=ease(su-9),tE=ease(su-10),ctE=ease(su-11),pE=ease(su-12),kc=ease((su-13)/.5),bE=ease((su-13.6)/.4),cd=.2*cE*(1-.9*tE),
+    sqE=ease(su-1),trE=ease(su-2),ptE=ease(su-3),hiE=ease(su-4),
+    rC=c1(su-5),codeUp=ease(c1((su-5.3)/.7))*H*.18,cE=c1((su-5)/.3),
+    wE=ease(su-6),reE=ease(su-7),gE=ease(su-8),dE=ease(su-9),dkE=ease(su-10),tE=ease(su-11),ctE=ease(su-12),pE=ease(su-13),kc=ease((su-14)/.5),bE=ease((su-14.6)/.4),cd=.2*cE*(1-.9*tE),
     ins1=16+34*(.5+.5*Math.sin(now*.0009)),ins2=16+30*(.5+.5*Math.sin(now*.0007+1.3)),hwO=Math.min(W*.42,520),hhO=Math.min(H*.34,300),
     RB=[[hwO,hhO],[hwO-ins1,hhO-ins1],[hwO-ins1-ins2,hhO-ins1-ins2]],
-    PHW=W<700?Math.min(W*.4,170):Math.min(W*.34,470),PHH=W<700?PHW*1.5:PHW*.62,snapP=(pE>.999&&kc<.001||ctE>.999&&pE<.001)&&sudoA<.002,tb=pE*(1-bE),RIN=Math.min(W,H)*.12,
-    SE=[sqE,trE,ptE],lgE=Math.max(sqE,trE,ptE,tE),act=SE.concat([dkE,tE,rC,wE,reE,gE,dE,ctE,pE,kc,bE,sudoA]).some(e=>e>0&&e<1)?3:1,
+    PHW=W<700?Math.min(W*.4,170):Math.min(W*.34,470),PHH=W<700?PHW*1.5:PHW*.62,snapP=(pE>.999&&kc<.001||hiE>.999&&rC<.001)&&sudoA<.002,tb=pE*(1-bE),RIN=Math.min(W,H)*.12,
+    snowMode=step===13&&ctE>.995&&pE<.001&&sudoA<.002&&magnet&&!calm,
+    SE=[sqE,trE,ptE],lgE=Math.max(sqE,trE,ptE,tE),act=SE.concat([hiE,dkE,tE,rC,wE,reE,gE,dE,ctE,pE,kc,bE,sudoA]).some(e=>e>0&&e<1)?3:1,
     wf=Math.min(1-.55*Math.max(Math.max(sqE,trE,ptE)*(1-dkE),tE)-.3*dkE*(1-tE),1-.8*cE),
-    shown=cl((tE-.85)/.15)*(1-cl((su-11)/.15)),curCh=step>=5&&step<=11?Math.min(step-5,4):-1;
-  navEl.classList.toggle('open',step>=5&&step<=11);navHome.classList.toggle('cur',step<5);nHist.classList.toggle('cur',curCh>=0);nContact.classList.toggle('cur',step===12);nMore.classList.toggle('cur',step>=13);
+    shown=cl((tE-.85)/.15)*(1-cl((su-12)/.15)),curCh=step>=6&&step<=10?step-6:-1,inHist=step>=5&&step<=10;
+  navEl.classList.toggle('open',inHist);navHome.classList.toggle('cur',step<5);nHist.classList.toggle('cur',inHist);
+  nTools.classList.toggle('cur',step===11||step===12);nContact.classList.toggle('cur',step===13);nMore.classList.toggle('cur',step>=14);
   subLis.forEach((li,j)=>li.classList.toggle('cur',j===curCh));
-  const hl=W<700&&curCh>=0?'History · '+CHN[curCh]:'History';if(nHist.textContent!==hl)nHist.textContent=hl;
+  const secI=step<5?0:step<=10?1:step<=12?2:step===13?3:4,navItems=[navHome,nHist,nTools,nContact,nMore];
+  if(W<700){
+    if(navSec!==secI||!navMob){navSec=secI;navMob=true;navItems.forEach((a,j)=>{const off=j-secI,ab=Math.abs(off);
+      a.style.transform=`translateX(calc(-50% + ${off*104}px)) scale(${1-.22*ab})`;a.style.filter=ab?`blur(${Math.min(3,ab*1.6)}px)`:'none';
+      a.style.opacity=ab?Math.max(.25,.75-.2*ab):1;a.style.zIndex=10-ab})}
+  }else if(navMob){navMob=false;navItems.forEach(a=>{a.style.transform=a.style.filter=a.style.opacity=a.style.zIndex=''})}
+  const hl=W<700&&curCh>=0?'History · '+CHS[curCh]:'History';if(nHist.textContent!==hl)nHist.textContent=hl;
   tl.forEach(el=>el.style.opacity=shown);
   const sp=ease(ss);
-  const Ra=Math.min(W*.26,H*.2),Rb=Ra*1.55,cyC=H*.44,tt2=-.3;
-  for(let j=0;j<4;j++){ // two rings, opposite directions; hovering a logo slows its orbit
-    orbT[j]+=dt*(j<2?.00045:-.00032)*(orbHover===j?.12:1);
-    const a=j<2?Ra:Rb,ex=a*Math.cos(orbT[j]),ey=a*.42*Math.sin(orbT[j]);
+  const Ra=Math.min(W*.22,H*.17),RR=[Ra,Ra,Ra*1.5,Ra*1.5,Ra*1.95],SPD=[.00045,.00045,-.0003,-.0003,.0002],cyC=H*.42,tt2=-.3;
+  for(let j=0;j<5;j++){ // dots on three tilted rings (history intro)
+    orbT[j]+=dt*SPD[j];
+    const ex=RR[j]*Math.cos(orbT[j]),ey=RR[j]*.42*Math.sin(orbT[j]);
     OX[j]=W/2+ex*Math.cos(tt2)-ey*Math.sin(tt2);OY[j]=cyC+ex*Math.sin(tt2)+ey*Math.cos(tt2);OP[j]=1+.3*Math.sin(orbT[j]);
-    orbEls[j].style.transform=`translate(${OX[j]}px,${OY[j]}px) scale(${OP[j]})`;
   }
-  document.body.classList.toggle('contact',step===12&&stepT>.55);
+  const cr=cfEl.getBoundingClientRect(),spc=Math.min(72,(W-48)/5);
+  LGY=cr.bottom+46;
+  for(let j=0;j<5;j++){LGX[j]=W/2+(j-2)*spc;orbEls[j].style.transform=`translate(${LGX[j]}px,${LGY}px)`}
+  document.body.classList.toggle('contact',step===13&&stepT>.55);
+  document.body.classList.toggle('hist',inHist&&stepT>.4);
+  hDots.forEach((d,j)=>d.classList.toggle('cur',j===step-5));hPrev.disabled=step<=5;hNext.disabled=step>=10;
+  let snowKeep=1;
+  if(snowMode){ // snow: falls, piles up on the text box and the floor, and can be wiped into a snowball
+    box.x0=cr.left;box.x1=cr.right;box.y0=cr.top;
+    const nc=Math.ceil((box.x1-box.x0)/COLW)+2;if(topH.length!==nc){topH=new Array(nc).fill(0);topN=0}
+    if(!snowWas){snowT0=now;topN=0;topH.fill(0);floorH.fill(0)}
+    snowK=Math.min(1,Math.max(0,(now-snowT0-700)/1500));
+    snowKeep=1-cl((now-snowT0)/1500);
+    wipeCheck(now);
+  }
+  snowWas=snowMode;
   sudoA+=((sudoOn?1:0)-sudoA)*Math.min(1,dt*.006);
   document.body.classList.toggle('sudo',sudoOn);
   const sprog=cl((now-sudoStart-500)/4500);
@@ -359,7 +410,7 @@ function frame(now){
   for(let i=0;i<P.length;i++){
     const p=P[i];let [tx,ty]=def[i%def.length];
     tx=W/2+(tx-W/2)*zoom;ty=H/2+(ty-H/2)*zoom;
-    p.pf=1;let ci_=0;p.bh=0;
+    p.pf=1;let ci_=0;p.bh=0;p.sn=0;if(!snowMode)p.st=0;
     if(sp>.001){ // on scroll the letters open up into a rotating sphere, seen in perspective
       if(p.th===undefined){p.th=rnd(6.28);p.ph=Math.acos(1-2*rnd());p.rad=.8+rnd(.4)}
       const R=Math.hypot(W,H)*.27*p.rad,ox=tx-W/2,oy=ty-H/2,
@@ -379,6 +430,24 @@ function frame(now){
         }else{const pts=shapePts[2];[gx,gy]=pts[i%pts.length]}
         const bs=Math.sin(Math.PI*e)*Math.hypot(W,H)*.4*p.rad;
         tx+=(W/2+gx-tx)*e+Math.cos(p.th+k)*bs;ty+=(H/2+gy-ty)*e+Math.sin(p.th+k)*bs;p.pf+=(pfv-p.pf)*e}
+    }
+    if(hiE>0){ // history: a glowing core with small dots orbiting it, every dot smaller than the core
+      const g5=i%5;let gx,gy,col=0,pfT=1;
+      if(g5===0){
+        const Rc=Math.min(W,H)*.085*p.rad,X=Rc*Math.sin(p.ph)*Math.cos(p.th),Y=Rc*Math.cos(p.ph),Z=Rc*Math.sin(p.ph)*Math.sin(p.th),
+          a2=now*.0005,xa=X*Math.cos(a2)+Z*Math.sin(a2),za=Z*Math.cos(a2)-X*Math.sin(a2),
+          yb=Y*Math.cos(.35)-za*Math.sin(.35),zb=Y*Math.sin(.35)+za*Math.cos(.35);
+        pfT=1100/(1100+zb);gx=W/2+xa*pfT;gy=cyC+yb*pfT;col=i%2?16:17;
+      }else if(g5===1){ // faint orbit paths
+        const k=(i/5|0)%3,a=[Ra,Ra*1.5,Ra*1.95][k],an=((i*.6180339)%1)*6.2832,ex=a*Math.cos(an),ey=a*.42*Math.sin(an);
+        gx=W/2+ex*Math.cos(tt2)-ey*Math.sin(tt2);gy=cyC+ex*Math.sin(tt2)+ey*Math.cos(tt2);col=12+k%2;pfT=.5;
+      }else{ // the orbiting dots
+        const j=(i/5|0)%5,Rd=Math.min(W,H)*.04*[1,.85,1.1,.8,.9][j],rr=Rd*Math.cbrt((i*.7548777)%1),a3=now*.0007+j;
+        gx=OX[j]+rr*Math.sin(p.ph)*Math.cos(p.th+a3);gy=OY[j]+rr*Math.cos(p.ph);col=[6,13,17,3,19][j];pfT=Math.max(.65,OP[j]);
+      }
+      const bs=Math.sin(Math.PI*hiE)*Math.hypot(W,H)*.1*p.rad;
+      tx+=(gx-tx)*hiE+Math.cos(p.th+31)*bs;ty+=(gy-ty)*hiE+Math.sin(p.th+31)*bs;p.pf+=(pfT-p.pf)*hiE;
+      if(hiE>.5)ci_=col;
     }
     if(rC>0){ // the logos dissolve into a C program, typed out by the particles in reading order
       const n=codeC.length,idx=i%n,[gx,gy]=codeC[idx],ci=ease(Math.min(1,Math.max(0,(rC*1.3-idx/n)/.3)));
@@ -428,21 +497,14 @@ function frame(now){
       const j=i%12,[gx,gy]=logoPts[j][(i/12|0)%logoPts[j].length],bs=Math.sin(Math.PI*tE)*Math.hypot(W,H)*.4*p.rad;
       tx+=(LP[j][0]+gx-tx)*tE+Math.cos(p.th)*bs;ty+=(LP[j][1]+gy-ty)*tE+Math.sin(p.th)*bs;p.pf+=(1-p.pf)*tE;if(tE>.5)ci_=0;
     }
-    if(ctE>0){ // contact: a glowing core with Instagram, LinkedIn, GitHub and email orbiting it
-      const g5=i%5;let gx,gy,col=0,pfT=1;
-      if(g5===0){ // the core
-        const Rc=Math.min(W,H)*.085*p.rad,X=Rc*Math.sin(p.ph)*Math.cos(p.th),Y=Rc*Math.cos(p.ph),Z=Rc*Math.sin(p.ph)*Math.sin(p.th),
-          a2=now*.0005,xa=X*Math.cos(a2)+Z*Math.sin(a2),za=Z*Math.cos(a2)-X*Math.sin(a2),
-          yb=Y*Math.cos(.35)-za*Math.sin(.35),zb=Y*Math.sin(.35)+za*Math.cos(.35);
-        pfT=1100/(1100+zb);gx=W/2+xa*pfT;gy=cyC+yb*pfT;col=i%2?16:17;
-      }else if(g5===1){ // the two orbit paths, faint
-        const k=(i/5|0)%2,a=k?Rb:Ra,an=((i*.6180339)%1)*6.2832,ex=a*Math.cos(an),ey=a*.42*Math.sin(an);
-        gx=W/2+ex*Math.cos(tt2)-ey*Math.sin(tt2);gy=cyC+ex*Math.sin(tt2)+ey*Math.cos(tt2);col=12+k;pfT=.5;
-      }else{ // the four logos
-        const j=(i/5|0)%4,[lx,ly]=contactPts[j][(i/20|0)%contactPts[j].length],sc=OP[j];
-        gx=OX[j]+lx*sc;gy=OY[j]+ly*sc;col=[19,3,0,11][j];pfT=Math.max(.65,OP[j]);
-      }
-      const bs=Math.sin(Math.PI*ctE)*Math.hypot(W,H)*.1*p.rad;
+    if(ctE>0){ // contact: the particles burst to random places, hang there, then fall like snow
+      if(p.sx===undefined){p.sx=rnd(W);p.sy=rnd(H*.8)}
+      const logo=i%5===0;let gx,gy,col=0,pfT=.8;
+      if(logo){ // five small particle logos under the text box
+        const j=(i/5|0)%5,[lx,ly]=contactPts[j][(i/25|0)%contactPts[j].length],b=logoB[j]>0?cl((now-logoB[j])/650):0;
+        gx=LGX[j]+lx*(1+b*5)+Math.cos(p.th)*b*70;gy=LGY+ly*(1+b*5)+Math.sin(p.th)*b*70;col=LC[j];pfT=1+b*1.2;
+      }else{gx=p.sx;gy=p.sy;p.sn=1;p.fl=i%20===3}
+      const bs=Math.sin(Math.PI*ctE)*Math.hypot(W,H)*.25*p.rad;
       tx+=(gx-tx)*ctE+Math.cos(p.th+29)*bs;ty+=(gy-ty)*ctE+Math.sin(p.th+29)*bs;p.pf+=(pfT-p.pf)*ctE;
       if(ctE>.5)ci_=col;
     }
@@ -479,7 +541,8 @@ function frame(now){
     // time runs slower for particles close to the pointer
     const near=Math.max(0,1-Math.hypot(tx-mx,ty-my)/100),slow=1-near*.8;
     p.t+=dt*slow;
-    if(!magnet){ // magnet off: gravity
+    if(snowMode&&p.sn&&magnet){snowStep(p,dt,now);p.vx=p.vy=0}
+    else if(!magnet){ // magnet off: gravity
       p.vy+=.9;p.vx*=.995;p.x+=p.vx;p.y+=p.vy;
       const fl=H*.968-(p.f/6.28)*18;if(p.y>fl){p.y=fl;p.vy=Math.abs(p.vy)<2?0:p.vy*-.3;p.vx*=.8}
       if(p.x<4){p.x=4;p.vx=Math.abs(p.vx)}else if(p.x>W-4){p.x=W-4;p.vx=-Math.abs(p.vx)}
@@ -505,6 +568,7 @@ function frame(now){
     PX[i]=p.x;PY[i]=p.y;PS[i]=p.s*.75*Math.min(p.pf,2.2);PC[i]=ci_;
     PA[i]=Math.min(1,(.9-.35*sp)*(1-cd*(1-tb))*dz*(1+tb*.5)*(i>=nHome?Math.min(1,sp*4):1));
     if(p.bh&&pE>.5&&Math.hypot(p.x-W/2,p.y-H/2)<RIN*.98)PA[i]=0; // the far side of the disk hides behind the hole
+    if(snowMode&&p.sn&&!p.fl)PA[i]*=snowKeep; // only a few flakes stay, the rest of the burst fades out
   }
   if(pE>.05&&kc<.98){ // the event horizon: a true black disc
     x.globalCompositeOperation='source-over';x.globalAlpha=pE*(1-kc);x.fillStyle=light?'#05060a':'#000';
@@ -516,6 +580,8 @@ function frame(now){
     for(let i=0;i<P.length;i++)if(PC[i]===c&&PA[i]>.01){x.globalAlpha=PA[i];x.fillRect(PX[i],PY[i],PS[i],PS[i])}
   }
   x.globalCompositeOperation='source-over';
+  pileA+=((snowMode?1:0)-pileA)*.08;
+  if(pileA>.02){x.globalAlpha=pileA;drawBank(topH,box.x0,box.y0+1,false);drawBank(floorH,0,H*.968+2,true);x.globalAlpha=1}
   // small particle arrow under "def", fades away as the page scrolls
   const aa2=(boom?ease((since-750)/500):1)*(1-ease(ss*5));
   if(aa2>.01){
@@ -527,32 +593,113 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 
-const LAST=14;
+const LAST=15;
 function go(k){
   k=Math.max(0,Math.min(LAST,k));
   if(k===step||sudoOn||!document.body.classList.contains('ready'))return;
-  suFrom=su;step=k;suTo=k;tStart=performance.now();tDur=k===14&&suFrom<14?2800:k===13&&suFrom<13?2600:Math.min(3200,1500+Math.abs(suTo-suFrom)*140);
+  suFrom=su;step=k;suTo=k;tStart=performance.now();tDur=k===15&&suFrom<15?2800:k===14&&suFrom<14?2600:Math.min(3200,1500+Math.abs(suTo-suFrom)*140);
   sndStep(k,tDur);
 }
-let lastW=0,ty0=0;
-addEventListener('wheel',e=>{e.preventDefault();const t=performance.now(),gap=t-lastW;lastW=t;
-  if(Math.abs(e.deltaY)<3||t-tStart<tDur*.7||(gap<90&&t-tStart<tDur+600))return;go(step+(e.deltaY>0?1:-1))},{passive:false});
-addEventListener('touchstart',e=>{ty0=e.touches[0].clientY},{passive:true});
-addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
-addEventListener('touchend',e=>{const d=ty0-e.changedTouches[0].clientY;if(Math.abs(d)>36&&performance.now()-tStart>tDur*.7)go(step+(d>0?1:-1))});
+const inHistory=()=>step>=5&&step<=10;
+function vnav(d){if(d>0)go(inHistory()?11:step+1);else go(inHistory()?4:step===11?5:step-1)}
+function hnav(d){if(inHistory())go(Math.max(5,Math.min(10,step+d)))}
+let lastW=0,tx0=0,ty0=0,tIn=false;
+const inForm=e=>!!(e.target&&e.target.closest&&e.target.closest('#cform'));
+addEventListener('wheel',e=>{
+  if(inForm(e)&&e.target.tagName==='TEXTAREA'&&e.target.scrollHeight>e.target.clientHeight)return;
+  e.preventDefault();const t=performance.now(),gap=t-lastW;lastW=t;
+  const horiz=Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey,d=horiz?(e.deltaX||e.deltaY):e.deltaY;
+  if(Math.abs(d)<3||t-tStart<tDur*.7||(gap<90&&t-tStart<tDur+600))return;
+  if(horiz)hnav(d>0?1:-1);else vnav(d>0?1:-1);
+},{passive:false});
+addEventListener('touchstart',e=>{tIn=inForm(e);tx0=e.touches[0].clientX;ty0=e.touches[0].clientY},{passive:true});
+addEventListener('touchmove',e=>{if(!inForm(e))e.preventDefault()},{passive:false});
+addEventListener('touchend',e=>{
+  if(tIn||performance.now()-tStart<tDur*.7)return;
+  const dx=tx0-e.changedTouches[0].clientX,dy=ty0-e.changedTouches[0].clientY;
+  if(Math.abs(dx)>Math.abs(dy)){if(Math.abs(dx)>40)hnav(dx>0?1:-1)}else if(Math.abs(dy)>36)vnav(dy>0?1:-1);
+});
 addEventListener('keydown',e=>{
+  if(e.target&&(e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT'))return;
   const k=e.key;
   if(sudoOn){if(k==='Escape'||k==='Enter')closeSudo();return}
   if(k.length===1){keyBuf=(keyBuf+k.toLowerCase()).slice(-4);if(keyBuf==='sudo'){openSudo();return}}
-  if(['ArrowDown','PageDown',' ','ArrowRight'].includes(k)){e.preventDefault();go(step+1)}
-  else if(['ArrowUp','PageUp','ArrowLeft'].includes(k)){e.preventDefault();go(step-1)}
+  if(k==='ArrowDown'||k==='PageDown'||k===' '){e.preventDefault();vnav(1)}
+  else if(k==='ArrowUp'||k==='PageUp'){e.preventDefault();vnav(-1)}
+  else if(k==='ArrowRight'){e.preventDefault();if(inHistory())hnav(1);else vnav(1)}
+  else if(k==='ArrowLeft'){e.preventDefault();if(inHistory())hnav(-1);else vnav(-1)}
   else if(k==='Home')go(0);else if(k==='End')go(LAST);
 });
+const hDots=[...document.querySelectorAll('#hDots i')],hPrev=document.getElementById('hPrev'),hNext=document.getElementById('hNext');
+hPrev.addEventListener('click',()=>{hnav(-1);sfxClick()});hNext.addEventListener('click',()=>{hnav(1);sfxClick()});
+
+// ---- snow on the contact page: sparse flakes fall, soft banks build up on the text box and the floor, a swipe sweeps the box bank away
+function addBank(arr,c,amt,max){
+  if(c<0||c>=arr.length||arr[c]>=max)return;
+  const w=[.1,.2,.4,.2,.1];
+  for(let k=-2;k<=2;k++){const j=c+k;if(j>=0&&j<arr.length)arr[j]=Math.min(max,arr[j]+amt*w[k+2])}
+}
+function snowStep(p,dt,now){
+  if(!p.sv){p.sv=.03+Math.random()*.06;p.sph=Math.random()*6.28}
+  p.y+=p.sv*dt*snowK;p.x+=Math.sin(now*.0007+p.sph)*.035*dt*snowK;
+  if(p.x<0)p.x+=W;else if(p.x>W)p.x-=W;
+  const grow=p.fl||now-snowT0<4000,floorY=H*.968;
+  if(p.x>box.x0&&p.x<box.x1&&p.y>=box.y0-(topH[((p.x-box.x0)/COLW)|0]||0)-1&&p.y<box.y0+10){
+    if(grow)addBank(topH,((p.x-box.x0)/COLW)|0,6,11);
+    p.x=Math.random()*W;p.y=-4-Math.random()*H*.3;
+  }else if(p.y>=floorY-(floorH[(p.x/COLW)|0]||0)){
+    if(grow)addBank(floorH,(p.x/COLW)|0,6,16);
+    p.x=Math.random()*W;p.y=-4-Math.random()*H*.3;
+  }
+}
+function wipeCheck(now){
+  const dtm=Math.max(1,now-lastMT);wipeV=(mx-lastMX)/dtm;lastMX=mx;lastMT=now;
+  if(mx>box.x0-30&&mx<box.x1+30&&my>box.y0-80&&my<box.y0+14&&Math.abs(wipeV)>.5){
+    for(let c=0;c<topH.length;c++)if(Math.abs(box.x0+c*COLW-mx)<60)topH[c]*=.7;
+  }
+}
+function drawBank(arr,x0,baseY,full){
+  const n=arr.length;let top=0;for(let c=0;c<n;c++)if(arr[c]>top)top=arr[c];
+  if(top<.6)return;
+  const hs=c=>{let t=0,k=0;for(let d=-3;d<=3;d++){const j=c+d;if(j>=0&&j<n){t+=arr[j];k++}}
+    const env=full?1:Math.min(1,(c+1)/6,(n-c)/6);return(t/k)*(1+.1*Math.sin(c*.8)+.06*Math.sin(c*2.3))*env};
+  x.beginPath();x.moveTo(x0,baseY);
+  for(let c=0;c<n;c++)x.lineTo(x0+c*COLW,baseY-hs(c));
+  if(full){x.lineTo(x0+(n-1)*COLW,H+4);x.lineTo(x0,H+4)}else x.lineTo(x0+(n-1)*COLW,baseY);
+  x.closePath();x.fillStyle=light?'#ffffff':'#ececee';x.fill();
+  if(light){x.strokeStyle='rgba(0,0,0,.14)';x.lineWidth=1;x.stroke()}
+}
+
+// ---- contact form: Google sign-in is required to send
+const cmsg=document.getElementById('cmsg'),csend=document.getElementById('csend'),gsign=document.getElementById('gsign'),gtxt=gsign.querySelector('span'),cnote=document.getElementById('cnote');
+let signedIn=false,visitor='';
+const GOOGLE_CLIENT_ID='',EMAIL='hello@example.com'; // real Google sign-in needs a client ID and your own domain
+function refreshSend(){csend.disabled=!(signedIn&&cmsg.value.trim().length>2)}
+gsign.addEventListener('click',()=>{
+  if(signedIn){signedIn=false;visitor='';gtxt.textContent='Sign in with Google';cnote.textContent='Sign in with Google to send';refreshSend();return}
+  signedIn=true;visitor='Demo visitor';gtxt.textContent='Signed in · Sign out';cnote.textContent='Demo sign-in: Google is not connected yet';refreshSend();sfxClick();
+});
+cmsg.addEventListener('input',refreshSend);
+csend.addEventListener('click',()=>{
+  if(csend.disabled)return;
+  location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Message from your portfolio')+'&body='+encodeURIComponent(cmsg.value.trim()+'\n\n— '+visitor);
+  cnote.textContent='Opening your mail app with the message ready…';
+});
+// ---- particle logos: they burst and grow before the link opens
+orbEls.forEach((el,j)=>el.addEventListener('click',e=>{
+  e.preventDefault();
+  if(logoB[j]&&performance.now()-logoB[j]<2000)return;
+  logoB[j]=performance.now();sfxClick();
+  const url=el.href,mail=url.startsWith('mailto:'),win=mail?null:window.open('','_blank');
+  setTimeout(()=>{if(win){win.opener=null;win.location.href=url}else location.href=url},650);
+  setTimeout(()=>{logoB[j]=0},1900);
+}));
 navHome.addEventListener('click',e=>{e.preventDefault();go(0)});
 nHist.addEventListener('click',e=>{e.preventDefault();go(5)});
-nMore.addEventListener('click',e=>{e.preventDefault();go(13)});
-nContact.addEventListener('click',e=>{e.preventDefault();go(12)});
-subLis.forEach((li,j)=>li.addEventListener('click',()=>go(5+j)));
+nTools.addEventListener('click',e=>{e.preventDefault();go(11)});
+nMore.addEventListener('click',e=>{e.preventDefault();go(14)});
+nContact.addEventListener('click',e=>{e.preventDefault();go(13)});
+subLis.forEach((li,j)=>li.addEventListener('click',()=>go(6+j)));
 
 // ---- sound: everything is synthesized with the Web Audio API, no files
 const SND={on:false,ctx:null};
@@ -593,7 +740,7 @@ const sfxHover=()=>tone(1500,.05,'sine',.025,0,.1),sfxClick=()=>tone(660,.08,'si
   sfxChime=k=>{const n=[0,2,4,7,9,12][k%6],f=220*Math.pow(2,n/12);[0,4,7].forEach((d,j)=>setTimeout(()=>{tone(f*Math.pow(2,d/12),1.4,'sine',.045,0,.6);tone(f*Math.pow(2,d/12)*2,.8,'triangle',.015,0,.6)},j*90))};
 function sndStep(k,dur){
   if(!SND.on)return;
-  if(k===14)setTimeout(sfxBoom,dur*.57);
+  if(k===15)setTimeout(sfxBoom,dur*.57);
 }
 // original ambient score: slow organ-like chords, a soft arpeggio and a long echo
 const CHORDS=[[57,60,64,71],[53,57,60,64],[48,52,55,62],[55,59,62,69]],mf=m=>440*Math.pow(2,(m-69)/12);
