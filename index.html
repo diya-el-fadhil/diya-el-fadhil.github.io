@@ -3,8 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Diya El Fadhil</title>
-<meta name="claude:search" content="A dark portfolio home page where particles gather from the edges, charge up, explode and settle into a living word. Interactive particle text with slow-motion hover.">
+<title>Diya El Fadhil · DevOps Engineer</title>
+<meta name="claude:search" content="Interactive particle portfolio of Diya El Fadhil, a DevOps Engineer. Scroll through a story of learning (C, web, React, Git and AI, DevOps), tools, projects, certificates and a contact page with falling snow. Dark and light mode, optional sound, hidden terminal.">
+<meta name="description" content="Diya El Fadhil, DevOps Engineer. An interactive particle portfolio: my story, what I learned, the tools I use, projects, certificates and how to reach me.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diya El Fadhil · DevOps Engineer">
+<meta property="og:description" content="Diya El Fadhil, DevOps Engineer. An interactive particle portfolio: my story, what I learned, the tools I use, projects, certificates and how to reach me.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Diya El Fadhil · DevOps Engineer">
+<meta name="twitter:description" content="Diya El Fadhil, DevOps Engineer. An interactive particle portfolio: my story, what I learned, the tools I use, projects, certificates and how to reach me.">
+<meta name="theme-color" content="#06070b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Diya El Fadhil","jobTitle":"DevOps Engineer","sameAs":["https://www.linkedin.com/in/diya-el-fadhil","https://github.com/diya-el-fadhil","https://www.instagram.com/_.d_e_f._"]}</script>
+<noscript><style>html,body{overflow:auto;height:auto}canvas,.ui,#hnav,#cform{display:none!important}.sr{position:static!important;width:auto!important;height:auto!important;clip-path:none!important;overflow:visible!important;max-width:40em;margin:0 auto;padding:32px 24px;line-height:1.6}.sr a{color:inherit}</style></noscript>
 <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#06070b;--ink:#eef1f8;--mute:#8d94a8;box-sizing:border-box;color-scheme:dark;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
@@ -33,7 +43,7 @@ nav{transform:translate(calc(-100% - 40px),-50%)}
 @media(prefers-reduced-motion:reduce){.ui{transition:none}}
 .msg{position:fixed;left:0;right:0;max-width:34em;margin:0 auto;padding:0 28px;text-align:center;pointer-events:none;z-index:1;text-shadow:0 0 10px var(--bg);font-size:clamp(1rem,2.1vw,1.45rem)}
 .mid,.low{top:50%;transform:translateY(-50%)}
-#m5,#m7,#m8,#m9,#m10,#mh{top:67%}
+#m4,#m5,#m7,#m8,#m9,#m10,#mh{top:67%}
 .msg{text-shadow:0 0 6px var(--bg),0 0 16px var(--bg),0 0 28px var(--bg)}
 #m1{font-weight:600}
 .msg .w,#tech .w{display:inline-block;opacity:0;will-change:opacity,transform,filter}
@@ -70,9 +80,6 @@ html[data-theme=light] .tbtn:hover,html[data-theme=light] .tbtn:focus-visible,ht
 html[data-theme=light] #sub{border-left-color:rgba(0,0,0,.2)}
 .msg{transition:opacity .4s}
 .msg,#tech{perspective:520px}
-.sudo .msg,.sudo #tech,.sudo .tl{opacity:0!important}
-#sudoHit{position:fixed;inset:0;z-index:6;display:none;cursor:pointer}body.sudo #sudoHit{display:block}
-#sudoHint{position:fixed;bottom:calc(26px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;z-index:7;color:var(--mute);font-size:.8rem;opacity:0;pointer-events:none;transition:opacity .5s}body.sudo #sudoHint{opacity:1}
 *{-webkit-tap-highlight-color:transparent}
 nav a,#sub li,.tbtn,#me{outline:none;-webkit-user-select:none;user-select:none}
 .orb{position:fixed;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;z-index:3;display:none;will-change:transform}
@@ -102,36 +109,109 @@ html[data-theme=light] .cbtn{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,
 @media(max-width:699px){nav.ui{display:block;left:0;right:0;width:100%;height:46px;margin:0;padding:0;overflow:hidden}
 nav a{position:absolute;left:50%;top:6px;margin:0;padding:6px 14px;white-space:nowrap;font-size:.9rem;transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .55s,opacity .55s,color .3s}
 nav a.cur::before{display:none}}
+nav a,nav a:hover,nav a:focus-visible,nav a:active{text-decoration:none}
+
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:9;pointer-events:none}
+#prog{right:9px;top:50%;left:auto;transform:translateY(-50%);width:3px;height:34vh;border-radius:3px;background:rgba(127,127,127,.25);z-index:4;cursor:pointer}
+#prog::before{content:'';position:absolute;inset:0 -12px}
+#progFill{position:absolute;left:0;right:0;top:0;height:100%;border-radius:3px;background:var(--ink);transform-origin:top;transform:scaleY(0)}
+#prog b{position:absolute;left:-2px;width:7px;height:1.5px;background:var(--mute)}
+#cname{width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(0,0,0,.18);color:var(--ink);font:inherit;font-size:.95rem;padding:12px;outline:none}
+#cname:focus{border-color:rgba(127,178,255,.7)}
+html[data-theme=light] #cname{background:rgba(255,255,255,.7);border-color:rgba(0,0,0,.14)}
+#cmail{color:var(--mute);font-size:.8rem;text-decoration:none;border-bottom:1px solid currentColor}
+#cform .cBot{align-items:flex-start}#cnote{max-width:62%;line-height:1.35;font-size:.74rem}
+@media(max-width:699px){#prog{right:5px}#cnote{max-width:56%}}
+#skip{position:fixed;left:0;right:0;text-align:center;bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:9;color:var(--mute);font-size:.8rem;letter-spacing:.06em;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;pointer-events:none}
+body.intro #skip{opacity:.8;visibility:visible}
+.tl.wr{white-space:normal;width:min(150px,28vw);text-align:center;line-height:1.25}
+.tl small{display:block;color:var(--mute);font-size:.72rem;margin-top:2px}
+.tl.stl{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.pgl{position:fixed;z-index:3;display:none;border-radius:12px}
+body.projs .pgl.p,body.certs .pgl.c{display:block}
+.pgl{background:none;border:0;padding:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+.pgl:focus-visible{outline:2px solid rgba(127,178,255,.8);outline-offset:2px}
+.tl.stl small{text-transform:none;letter-spacing:0;margin-top:4px}
+#modal{position:fixed;inset:0;z-index:20;visibility:hidden;pointer-events:none}
+#modal.open{visibility:visible;pointer-events:auto}
+#modal .mback{position:absolute;inset:0;background:rgba(5,6,10,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .45s}
+#modal.open .mback{opacity:1}
+#modal .mcard{position:absolute;left:50%;top:50%;width:min(92vw,460px);max-height:88vh;overflow:auto;border-radius:22px;border:1px solid rgba(255,255,255,.16);background:rgba(20,22,30,.78);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12);
+  transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px))) scale(.15);opacity:0;transition:transform .6s cubic-bezier(.2,.9,.25,1.05),opacity .35s;scrollbar-width:none}
+#modal.open .mcard{transform:translate(-50%,-50%) scale(1);opacity:1}
+.mimg{position:relative;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.1);background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--c,#7fb2ff) 26%,transparent),transparent 72%)}
+.mimg::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.2) 1px,transparent 1.6px);background-size:14px 14px;opacity:.55;-webkit-mask-image:radial-gradient(circle,#000,transparent 78%);mask-image:radial-gradient(circle,#000,transparent 78%)}
+.mimg svg{position:relative;width:38%;height:auto;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--c,#7fb2ff) 60%,transparent))}
+.mimg img{position:relative;width:100%;height:100%;object-fit:contain}
+.mbody{padding:18px 22px 22px;text-align:left}
+.mlab{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.mbody h3{margin:.35em 0 .1em;font-size:1.3rem;font-weight:600;line-height:1.25}
+.mmeta{margin:0 0 .7em;color:var(--mute);font-size:.85rem}
+.mdesc{margin:0 0 1.1em;font-size:.95rem;line-height:1.55}
+.mlink{display:inline-block;padding:9px 18px;border-radius:99px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:var(--ink);font-size:.85rem;text-decoration:none}
+.mlink.off{opacity:.45;pointer-events:none}.mlink[hidden]{display:none}
+.mclose{position:absolute;top:10px;right:12px;z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer}
+html[data-theme=light] #modal .mback{background:rgba(242,239,232,.66)}
+html[data-theme=light] #modal .mcard{background:rgba(255,255,255,.82);border-color:rgba(0,0,0,.12);box-shadow:0 30px 80px rgba(0,0,0,.18)}
+html[data-theme=light] .mimg::before{background-image:radial-gradient(rgba(0,0,0,.18) 1px,transparent 1.6px)}
+html[data-theme=light] .mlink,html[data-theme=light] .mclose{border-color:rgba(0,0,0,.2);background:rgba(0,0,0,.05)}
 </style>
 </head>
 <body>
 <canvas aria-hidden="true"></canvas>
 <header class="ui" id="me"><strong>Diya El Fadhil</strong><span>DevOps Engineer</span><span class="lk"><a href="https://www.linkedin.com/in/diya-el-fadhil" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/diya-el-fadhil" target="_blank" rel="noopener">GitHub</a></span></header>
-<nav class="ui" aria-label="Main"><a id="nHome" href="#home" class="cur">Home</a><a id="nHist" href="#history">History</a><ul id="sub"><li>C</li><li>HTML, CSS &amp; JavaScript</li><li>React</li><li>Git &amp; AI</li><li>DevOps</li></ul><a id="nTools" href="#tools">Tools</a><a id="nContact" href="#contact">Contact</a><a id="nMore" href="#more">More</a></nav>
-<p class="ui" id="tag">I build things for the web.</p>
-<h1 class="sr">Diya El Fadhil’s portfolio</h1>
+<nav class="ui" aria-label="Main"><a id="nHome" href="#home" class="cur">Home</a><a id="nHist" href="#history">History</a><ul id="sub"><li>C</li><li>HTML, CSS &amp; JavaScript</li><li>React</li><li>Git &amp; AI</li><li>DevOps</li></ul><a id="nTools" href="#tools">Tools</a><a id="nProj" href="#projects">Projects</a><a id="nCert" href="#certificates">Certificates</a><a id="nContact" href="#contact">Contact</a><a id="nMore" href="#more">More</a></nav>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="skip">Tap to skip</div>
+<div id="prog" class="ui" aria-hidden="true"><i id="progFill"></i></div>
+<main class="sr" id="story">
+<h1>Diya El Fadhil</h1><p>DevOps Engineer.</p>
+<section><h2>About</h2>
+<p>I’m Diya El Fadhil, a DevOps Engineer. This is the story of how curiosity got me here.</p>
+<p>It began with one simple habit: I love learning new things. Every answer opened another question, so I kept exploring new ideas and made the most of every opportunity. Underneath it all there is a pulse: curiosity, steady and alive, that keeps me building.</p></section>
+<section><h2>History</h2><ol>
+<li><strong>C.</strong> It showed me how a program really works: variables, loops, functions and memory.</li>
+<li><strong>HTML, CSS and JavaScript.</strong> The web gave me structure, style and behavior, and a place for every box to belong.</li>
+<li><strong>React.</strong> I explored the libraries around it and how far a few good components can go.</li>
+<li><strong>Git and AI.</strong> I picked up Git to keep every change safe, and learned to use AI efficiently to build websites and much more.</li>
+<li><strong>DevOps.</strong> I became a DevOps Engineer and learned the tools the job asks for, from containers and clusters to cloud and pipelines.</li></ol></section>
+<section><h2>Tools</h2><p>Kubernetes, Docker, Microsoft Azure, Azure DevOps, Terraform, Helm, Git, Linux, Apache Kafka, MongoDB, Redis, Elasticsearch.</p></section>
+<div id="srLists"></div>
+<section><h2>Contact</h2><ul>
+<li><a href="mailto:diyaelfadhilph@gmail.com">Email: diyaelfadhilph@gmail.com</a></li>
+<li><a href="https://www.linkedin.com/in/diya-el-fadhil">LinkedIn</a></li>
+<li><a href="https://github.com/diya-el-fadhil">GitHub</a></li>
+<li><a href="https://www.instagram.com/_.d_e_f._">Instagram</a></li>
+<li><a href="https://wa.me/919497797015">WhatsApp</a></li></ul></section>
+</main>
 <div class="msg mid" id="mh">Every skill I picked up became a small world of its own. Slide sideways to visit them, one by one.</div>
 <div id="hnav"><button id="hPrev" aria-label="Previous">‹</button><span id="hDots"><i></i><i></i><i></i><i></i><i></i><i></i></span><button id="hNext" aria-label="Next">›</button></div>
-<div id="cform"><div class="cTop"><span>Say hello</span><button id="gsign" class="cbtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg><span>Sign in with Google</span></button></div>
+<div id="modal" aria-hidden="true"><div class="mback"></div>
+<div class="mcard" role="dialog" aria-modal="true" aria-labelledby="mtitle"><button class="mclose" type="button" aria-label="Close">×</button>
+<div class="mimg"></div>
+<div class="mbody"><span class="mlab"></span><h3 id="mtitle"></h3><p class="mmeta"></p><p class="mdesc"></p><a class="mlink" target="_blank" rel="noopener"></a></div></div></div>
+<div id="cform"><div class="cTop"><span>Say hello</span><a id="cmail" href="mailto:diyaelfadhilph@gmail.com">or email me</a></div>
+<input id="cname" type="text" placeholder="Your name" aria-label="Your name" maxlength="60" autocomplete="name">
 <textarea id="cmsg" rows="4" placeholder="Send me a message…" aria-label="Your message"></textarea>
-<div class="cBot"><span id="cnote">Sign in with Google to send</span><button id="csend" class="cbtn" type="button" disabled>Send</button></div></div>
+<div class="cBot"><span id="cnote">Opens GitHub to post. Messages there are public, so use email or WhatsApp for private ones.</span><button id="csend" class="cbtn" type="button" disabled>Send with GitHub</button></div></div>
 <a class="orb" href="https://www.instagram.com/_.d_e_f._" aria-label="Instagram"><span>Instagram</span></a>
 <a class="orb" href="https://www.linkedin.com/in/diya-el-fadhil" aria-label="LinkedIn"><span>LinkedIn</span></a>
 <a class="orb" href="https://github.com/diya-el-fadhil" aria-label="GitHub"><span>GitHub</span></a>
-<a class="orb" href="mailto:hello@example.com" aria-label="Email"><span>Email</span></a>
-<a class="orb" href="https://wa.me/" aria-label="WhatsApp"><span>WhatsApp</span></a>
+<a class="orb" href="mailto:diyaelfadhilph@gmail.com" aria-label="Email"><span>Email</span></a>
+<a class="orb" href="https://wa.me/919497797015" aria-label="WhatsApp"><span>WhatsApp</span></a>
 <div class="msg mid" id="m10">Page not found. This part of the story is still being written.</div>
 <div id="tools">
+<button id="cv" class="tbtn ui" type="button" aria-label="Download CV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 19h14"/></svg><span class="lbl">CV</span></button>
+<button id="replay" class="tbtn ui" type="button" aria-label="Replay the intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></svg><span class="lbl">Intro</span></button>
 <button id="snd" class="tbtn ui off" role="switch" aria-checked="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span class="lbl">Sound</span><span class="trk"><i></i></span></button>
 <button id="mode" class="tbtn ui" role="switch" aria-checked="true" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><span class="lbl">Mode</span><span class="trk"><i></i></span></button>
 <button id="mag" class="tbtn ui" role="switch" aria-checked="true" aria-label="Magnetic field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v8a7 7 0 0 0 14 0V3h-4v8a3 3 0 0 1-6 0V3z"/><path d="M5 7h4M15 7h4"/></svg><span class="lbl">Magnet</span><span class="trk"><i></i></span></button>
 </div>
-<div id="sudoHit"></div><div id="sudoHint">Press Esc or tap to exit</div>
 <div id="tech" aria-hidden="true">Tools I’ve picked up along the way</div>
 <div class="msg mid" id="m1">I’m Diya El Fadhil, a DevOps Engineer at NeSt Digital. This is the story of how curiosity got me here.</div>
 <div class="msg low" id="m2">It began with one simple habit: I love learning new things.</div>
 <div class="msg low" id="m3">Every answer opened another question, so I kept exploring new ideas and made the most of every opportunity.</div>
-<div class="msg low" id="m4">Somewhere along the way I learned there is design in everything, from a line of code to a single click.</div>
+<div class="msg low" id="m4">Underneath it all there is a pulse: curiosity, steady and alive, that keeps me building.</div>
 <div class="msg mid" id="m5">It started with C. It showed me how a program really works: variables, loops, functions and memory.</div>
 <div class="msg mid" id="m6">Then the web: HTML for structure, CSS for style, JavaScript for behavior, and a place for every box to belong.</div>
 <div class="msg mid" id="m7">Then came React, and the libraries around it. I explored how far a few good components can go.</div>
@@ -140,23 +220,44 @@ nav a.cur::before{display:none}}
 <script>
 const c=document.querySelector('canvas'),x=c.getContext('2d'),
 calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const MSGS=[['m1',1],['m2',2],['m3',3],['m4',4],['mh',5],['m5',6],['m6',7],['m7',8],['m8',9],['m9',10],['tech',11],['m10',15]].map(([id,step])=>{
+// ===== EDIT ME: contact details, projects and certificates =====
+// Each project/certificate can have: image (a picture path such as 'images/aws.png'), text (the description shown in the pop-up), link
+const CONTACT={email:'diyaelfadhilph@gmail.com',whatsapp:'919497797015',cv:'cv.pdf',
+  repo:'diya-el-fadhil/diya-el-fadhil.github.io', // GitHub repo that receives messages as issues
+  linkedin:'https://www.linkedin.com/in/diya-el-fadhil',github:'https://github.com/diya-el-fadhil',instagram:'https://www.instagram.com/_.d_e_f._'};
+const PROJECTS=[
+  {name:'Clinic website',tag:'Web · Animation',glyph:'window',link:'',text:'A redesigned dental clinic website with a loader, smooth animations and a page for every clinic.'},
+  {name:'Bulk email sender',tag:'Web app',glyph:'mail',link:'',text:'Sends a personal email to everyone in an Excel sheet, each with their own PDF attached.'},
+  {name:'Certificate Studio',tag:'Web app',glyph:'cert',link:'',text:'Makes a custom certificate for each person on a list and emails everyone their own.'},
+  {name:'Company website',tag:'Web',glyph:'building',link:'',text:'A clean one-page site for a company, quick to load and easy to read on a phone.'},
+  {name:'Event poster in motion',tag:'Motion',glyph:'play',link:'',text:'A festive poster turned into a looping animated video for a big LED wall.'}];
+const CERTS=[
+  {name:'Add your first certificate',issuer:'Issuer',year:'Year',image:'',link:'',text:'A short description of what this certificate covers and what I learned.'},
+  {name:'Add your second certificate',issuer:'Issuer',year:'Year',image:'',link:'',text:'A short description of what this certificate covers and what I learned.'},
+  {name:'Add your third certificate',issuer:'Issuer',year:'Year',image:'',link:'',text:'A short description of what this certificate covers and what I learned.'}];
+// ===== steps: every scene is one step; rows (history, projects, certificates) are visited sideways =====
+const NP=PROJECTS.length,NC=CERTS.length,S_PJ=13,S_CT=14,S_CONTACT=15,S_BH=16,S_404=17;
+const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const vib=ms=>{if(!calm&&navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}};
+const MSGS=[['m1',1],['m2',2],['m3',3],['m4',4],['mh',5],['m5',6],['m6',7],['m7',8],['m8',9],['m9',10],['tech',11],['m10',S_404]].map(([id,step])=>{
   const el=document.getElementById(id);
   el.innerHTML=el.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
   return {el,step,mp:0,sc:0,words:[...el.querySelectorAll('.w')]};
 });
-const orbEls=[...document.querySelectorAll('.orb')],cfEl=document.getElementById('cform'),COLW=4;
+const orbEls=[...document.querySelectorAll('.orb')],cfEl=document.getElementById('cform'),COLW=4,progFill=document.getElementById('progFill'),
+  ACC=[3,2,5,11,9,6,13,17],ACC2=[17,16,12,6,13,11];
+let projPts=[],certPts=[],PGX=[],PGY=[],CGX=[],CGY=[],pjLinks=[];
 const PALD=['#eef1f8','#7fb2ff','#ff7a45','#4aa3ff','#ffd84a','#7ee787','#61dafb','#a8efff','#f05033','#c4a1ff','#2dd4bf','#ffb84a','#9bb8ff','#c9a5ff','#8fe3ff','#ff6b6b','#fff4d6','#ffb347','#ff6a3d','#ff5a9e','#25d366'];
 const PALL=['#1b1f2a','#2563eb','#e8591a','#1d6fe0','#c28a00','#1f9d3a','#0891b2','#0e7490','#d93a1d','#7c3aed','#0d9488','#d97706','#4f6fe8','#8b5cf6','#0284c7','#e11d48','#7c2d12','#c2410c','#9a3412','#e11d74','#16a34a'];
 const ICONS={"kubernetes":["M10.204 14.35l.007.01-.999 2.413a5.171 5.171 0 0 1-2.075-2.597l2.578-.437.004.005a.44.44 0 0 1 .484.606zm-.833-2.129a.44.44 0 0 0 .173-.756l.002-.011L7.585 9.7a5.143 5.143 0 0 0-.73 3.255l2.514-.725.002-.009zm1.145-1.98a.44.44 0 0 0 .699-.337l.01-.005.15-2.62a5.144 5.144 0 0 0-3.01 1.442l2.147 1.523.004-.002zm.76 2.75l.723.349.722-.347.18-.78-.5-.623h-.804l-.5.623.179.779zm1.5-3.095a.44.44 0 0 0 .7.336l.008.003 2.134-1.513a5.188 5.188 0 0 0-2.992-1.442l.148 2.615.002.001zm10.876 5.97l-5.773 7.181a1.6 1.6 0 0 1-1.248.594l-9.261.003a1.6 1.6 0 0 1-1.247-.596l-5.776-7.18a1.583 1.583 0 0 1-.307-1.34L2.1 5.573c.108-.47.425-.864.863-1.073L11.305.513a1.606 1.606 0 0 1 1.385 0l8.345 3.985c.438.209.755.604.863 1.073l2.062 8.955c.108.47-.005.963-.308 1.34zm-3.289-2.057c-.042-.01-.103-.026-.145-.034-.174-.033-.315-.025-.479-.038-.35-.037-.638-.067-.895-.148-.105-.04-.18-.165-.216-.216l-.201-.059a6.45 6.45 0 0 0-.105-2.332 6.465 6.465 0 0 0-.936-2.163c.052-.047.15-.133.177-.159.008-.09.001-.183.094-.282.197-.185.444-.338.743-.522.142-.084.273-.137.415-.242.032-.024.076-.062.11-.089.24-.191.295-.52.123-.736-.172-.216-.506-.236-.745-.045-.034.027-.08.062-.111.088-.134.116-.217.23-.33.35-.246.25-.45.458-.673.609-.097.056-.239.037-.303.033l-.19.135a6.545 6.545 0 0 0-4.146-2.003l-.012-.223c-.065-.062-.143-.115-.163-.25-.022-.268.015-.557.057-.905.023-.163.061-.298.068-.475.001-.04-.001-.099-.001-.142 0-.306-.224-.555-.5-.555-.275 0-.499.249-.499.555l.001.014c0 .041-.002.092 0 .128.006.177.044.312.067.475.042.348.078.637.056.906a.545.545 0 0 1-.162.258l-.012.211a6.424 6.424 0 0 0-4.166 2.003 8.373 8.373 0 0 1-.18-.128c-.09.012-.18.04-.297-.029-.223-.15-.427-.358-.673-.608-.113-.12-.195-.234-.329-.349-.03-.026-.077-.062-.111-.088a.594.594 0 0 0-.348-.132.481.481 0 0 0-.398.176c-.172.216-.117.546.123.737l.007.005.104.083c.142.105.272.159.414.242.299.185.546.338.743.522.076.082.09.226.1.288l.16.143a6.462 6.462 0 0 0-1.02 4.506l-.208.06c-.055.072-.133.184-.215.217-.257.081-.546.11-.895.147-.164.014-.305.006-.48.039-.037.007-.09.02-.133.03l-.004.002-.007.002c-.295.071-.484.342-.423.608.061.267.349.429.645.365l.007-.001.01-.003.129-.029c.17-.046.294-.113.448-.172.33-.118.604-.217.87-.256.112-.009.23.069.288.101l.217-.037a6.5 6.5 0 0 0 2.88 3.596l-.09.218c.033.084.069.199.044.282-.097.252-.263.517-.452.813-.091.136-.185.242-.268.399-.02.037-.045.095-.064.134-.128.275-.034.591.213.71.248.12.556-.007.69-.282v-.002c.02-.039.046-.09.062-.127.07-.162.094-.301.144-.458.132-.332.205-.68.387-.897.05-.06.13-.082.215-.105l.113-.205a6.453 6.453 0 0 0 4.609.012l.106.192c.086.028.18.042.256.155.136.232.229.507.342.84.05.156.074.295.145.457.016.037.043.09.062.129.133.276.442.402.69.282.247-.118.341-.435.213-.71-.02-.039-.045-.096-.065-.134-.083-.156-.177-.261-.268-.398-.19-.296-.346-.541-.443-.793-.04-.13.007-.21.038-.294-.018-.022-.059-.144-.083-.202a6.499 6.499 0 0 0 2.88-3.622c.064.01.176.03.213.038.075-.05.144-.114.28-.104.266.039.54.138.87.256.154.06.277.128.448.173.036.01.088.019.13.028l.009.003.007.001c.297.064.584-.098.645-.365.06-.266-.128-.537-.423-.608zM16.4 9.701l-1.95 1.746v.005a.44.44 0 0 0 .173.757l.003.01 2.526.728a5.199 5.199 0 0 0-.108-1.674A5.208 5.208 0 0 0 16.4 9.7zm-4.013 5.325a.437.437 0 0 0-.404-.232.44.44 0 0 0-.372.233h-.002l-1.268 2.292a5.164 5.164 0 0 0 3.326.003l-1.27-2.296h-.01zm1.888-1.293a.44.44 0 0 0-.27.036.44.44 0 0 0-.214.572l-.003.004 1.01 2.438a5.15 5.15 0 0 0 2.081-2.615l-2.6-.44-.004.005z",24],"docker":["M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z",24],"azure":["M43.983 4.653a5.911 5.911 0 015.6 4.022l35.91 106.396a5.911 5.911 0 01-5.603 7.802h41.38a5.917 5.917 0 004.8-2.465 5.909 5.909 0 00.798-5.34L90.961 8.672a5.91 5.91 0 00-5.602-4.022zm-1.336.478a5.92 5.92 0 00-5.61 4.029L1.132 115.55a5.91 5.91 0 005.6 7.8h28.893c1.239 0 2.446-.41 3.452-1.113a5.923 5.923 0 002.157-2.916l7.019-20.71-13.411-12.857c-.246-.273-1.353-2.274-.369-4.002 1.108-1.659 2.955-1.659 2.955-1.659h17.285l9.074-26.145L48.274 8.321c-.042-.205-.914-1.365-2.281-2.28-1.37-.915-3.345-.909-3.345-.909zm-4.88 75.74a2.724 2.724 0 00-1.86 4.718l37.83 35.31c1.101 1.03 2.502 1.631 4.007 1.631 0 0 1.282.068 2.055-.033 1.817-.273 3.525-1.768 4.09-2.39 1.457-1.939.794-4.95.794-4.95l-11.45-34.28z",128],"azuredevops":["M120.89 28.445v69.262l-28.445 23.324-44.09-16.07v15.93L23.395 88.25l72.746 5.688V31.574ZM96.64 31.93 55.82 7.11v16.285L18.348 34.418 7.109 48.852v32.785l16.075 7.11V46.718Zm0 0",128],"terraform":["M1.44 0v7.575l6.561 3.79V3.787zm21.12 4.227l-6.561 3.791v7.574l6.56-3.787zM8.72 4.23v7.575l6.561 3.787V8.018zm0 8.405v7.575L15.28 24v-7.578z",24],"helm":["M12.337 0c-.475 0-.861 1.016-.861 2.269 0 .527.069 1.011.183 1.396a8.514 8.514 0 0 0-3.961 1.22 5.229 5.229 0 0 0-.595-1.093c-.606-.866-1.34-1.436-1.79-1.43a.381.381 0 0 0-.217.066c-.39.273-.123 1.326.596 2.353.267.381.559.705.84.948a8.683 8.683 0 0 0-1.528 1.716h1.734a7.179 7.179 0 0 1 5.381-2.421 7.18 7.18 0 0 1 5.382 2.42h1.733a8.687 8.687 0 0 0-1.32-1.53c.35-.249.735-.643 1.078-1.133.719-1.027.986-2.08.596-2.353a.382.382 0 0 0-.217-.065c-.45-.007-1.184.563-1.79 1.43a4.897 4.897 0 0 0-.676 1.325 8.52 8.52 0 0 0-3.899-1.42c.12-.39.193-.887.193-1.429 0-1.253-.386-2.269-.862-2.269zM1.624 9.443v5.162h1.358v-1.968h1.64v1.968h1.357V9.443H4.62v1.838H2.98V9.443zm5.912 0v5.162h3.21v-1.108H8.893v-.95h1.64v-1.142h-1.64v-.84h1.853V9.443zm4.698 0v5.162h3.218v-1.362h-1.86v-3.8zm4.706 0v5.162h1.364v-2.643l1.357 1.225 1.35-1.232v2.65h1.365V9.443h-.614l-2.1 1.914-2.109-1.914zm-11.82 7.28a8.688 8.688 0 0 0 1.412 1.548 5.206 5.206 0 0 0-.841.948c-.719 1.027-.985 2.08-.596 2.353.39.273 1.289-.338 2.007-1.364a5.23 5.23 0 0 0 .595-1.092 8.514 8.514 0 0 0 3.961 1.219 5.01 5.01 0 0 0-.183 1.396c0 1.253.386 2.269.861 2.269.476 0 .862-1.016.862-2.269 0-.542-.072-1.04-.193-1.43a8.52 8.52 0 0 0 3.9-1.42c.121.4.352.865.675 1.327.719 1.026 1.617 1.637 2.007 1.364.39-.273.123-1.326-.596-2.353-.343-.49-.727-.885-1.077-1.135a8.69 8.69 0 0 0 1.202-1.36h-1.771a7.174 7.174 0 0 1-5.227 2.252 7.174 7.174 0 0 1-5.226-2.252z",24],"git":["M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z",24],"linux":["M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z",24],"kafka":["M9.71 2.136a1.43 1.43 0 0 0-2.047 0h-.007a1.48 1.48 0 0 0-.421 1.042c0 .41.161.777.422 1.039l.007.007c.257.264.616.426 1.019.426.404 0 .766-.162 1.027-.426l.003-.007c.261-.262.421-.629.421-1.039 0-.408-.159-.777-.421-1.042H9.71zM8.683 22.295c.404 0 .766-.167 1.027-.429l.003-.008c.261-.261.421-.631.421-1.036 0-.41-.159-.778-.421-1.044H9.71a1.42 1.42 0 0 0-1.027-.432 1.4 1.4 0 0 0-1.02.432h-.007c-.26.266-.422.634-.422 1.044 0 .406.161.775.422 1.036l.007.008c.258.262.617.429 1.02.429zm7.89-4.462c.359-.096.683-.33.882-.684l.027-.052a1.47 1.47 0 0 0 .114-1.067 1.454 1.454 0 0 0-.675-.896l-.021-.014a1.425 1.425 0 0 0-1.078-.132c-.36.091-.684.335-.881.686-.2.349-.241.75-.146 1.119.099.363.33.691.675.896h.002c.346.203.737.239 1.101.144zm-6.405-7.342a2.083 2.083 0 0 0-1.485-.627c-.58 0-1.103.242-1.482.627-.378.385-.612.916-.612 1.507s.233 1.124.612 1.514a2.08 2.08 0 0 0 2.967 0c.379-.39.612-.923.612-1.514s-.233-1.122-.612-1.507zm-.835-2.51c.843.141 1.6.552 2.178 1.144h.004c.092.093.182.196.265.299l1.446-.851a3.176 3.176 0 0 1-.047-1.808 3.149 3.149 0 0 1 1.456-1.926l.025-.016a3.062 3.062 0 0 1 2.345-.306c.77.21 1.465.721 1.898 1.482v.002c.431.757.518 1.626.313 2.408a3.145 3.145 0 0 1-1.456 1.928l-.198.118h-.02a3.095 3.095 0 0 1-2.154.201 3.127 3.127 0 0 1-1.514-.944l-1.444.848a4.162 4.162 0 0 1 0 2.879l1.444.846c.413-.47.939-.789 1.514-.944a3.041 3.041 0 0 1 2.371.319l.048.023v.002a3.17 3.17 0 0 1 1.408 1.906 3.215 3.215 0 0 1-.313 2.405l-.026.053-.003-.005a3.147 3.147 0 0 1-1.867 1.436 3.096 3.096 0 0 1-2.371-.318v-.006a3.156 3.156 0 0 1-1.456-1.927 3.175 3.175 0 0 1 .047-1.805l-1.446-.848a3.905 3.905 0 0 1-.265.294l-.004.005a3.938 3.938 0 0 1-2.178 1.138v1.699a3.09 3.09 0 0 1 1.56.862l.002.004c.565.572.914 1.368.914 2.243 0 .873-.35 1.664-.914 2.239l-.002.009a3.1 3.1 0 0 1-2.21.931 3.1 3.1 0 0 1-2.206-.93h-.002v-.009a3.186 3.186 0 0 1-.916-2.239c0-.875.35-1.672.916-2.243v-.004h.002a3.1 3.1 0 0 1 1.558-.862v-1.699a3.926 3.926 0 0 1-2.176-1.138l-.006-.005a4.098 4.098 0 0 1-1.173-2.874c0-1.122.452-2.136 1.173-2.872h.006a3.947 3.947 0 0 1 2.176-1.144V6.289a3.137 3.137 0 0 1-1.558-.864h-.002v-.004a3.192 3.192 0 0 1-.916-2.243c0-.871.35-1.669.916-2.243l.002-.002A3.084 3.084 0 0 1 8.683 0c.861 0 1.641.355 2.21.932v.002h.002c.565.574.914 1.372.914 2.243 0 .876-.35 1.667-.914 2.243l-.002.005a3.142 3.142 0 0 1-1.56.864v1.692zm8.121-1.129l-.012-.019a1.452 1.452 0 0 0-.87-.668 1.43 1.43 0 0 0-1.103.146h.002c-.347.2-.58.529-.677.896-.095.365-.054.768.146 1.119l.007.009c.2.347.519.579.874.673.357.103.755.059 1.098-.144l.019-.009a1.47 1.47 0 0 0 .657-.885 1.493 1.493 0 0 0-.141-1.118",24],"mongodb":["M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z",24],"redis":["M22.71 13.145c-1.66 2.092-3.452 4.483-7.038 4.483-3.203 0-4.397-2.825-4.48-5.12.701 1.484 2.073 2.685 4.214 2.63 4.117-.133 6.94-3.852 6.94-7.239 0-4.05-3.022-6.972-8.268-6.972-3.752 0-8.4 1.428-11.455 3.685C2.59 6.937 3.885 9.958 4.35 9.626c2.648-1.904 4.748-3.13 6.784-3.744C8.12 9.244.886 17.05 0 18.425c.1 1.261 1.66 4.648 2.424 4.648.232 0 .431-.133.664-.365a100.49 100.49 0 0 0 5.54-6.765c.222 3.104 1.748 6.898 6.014 6.898 3.819 0 7.604-2.756 9.33-8.965.2-.764-.73-1.361-1.261-.73zm-4.349-5.013c0 1.959-1.926 2.922-3.685 2.922-.941 0-1.664-.247-2.235-.568 1.051-1.592 2.092-3.225 3.21-4.973 1.972.334 2.71 1.43 2.71 2.619z",24],"elasticsearch":["M13.394 0C8.683 0 4.609 2.716 2.644 6.667h15.641a4.77 4.77 0 0 0 3.073-1.11c.446-.375.864-.785 1.247-1.243l.001-.002A11.974 11.974 0 0 0 13.394 0zM1.804 8.889a12.009 12.009 0 0 0 0 6.222h14.7a3.111 3.111 0 1 0 0-6.222zm.84 8.444C4.61 21.283 8.684 24 13.395 24c3.701 0 7.011-1.677 9.212-4.312l-.001-.002a9.958 9.958 0 0 0-1.247-1.243 4.77 4.77 0 0 0-3.073-1.11z",24]},
   KEYS=['kubernetes','docker','azure','azuredevops','terraform','helm','git','linux','kafka','mongodb','redis','elasticsearch'],
   NAMES=['Kubernetes','Docker','Microsoft Azure','Azure DevOps','Terraform','Helm','Git','Linux','Apache Kafka','MongoDB','Redis','Elasticsearch'],
-  techEl=document.getElementById('tech'),navEl=document.querySelector('nav'),navHome=document.getElementById('nHome'),nHist=document.getElementById('nHist'),nMore=document.getElementById('nMore'),nContact=document.getElementById('nContact'),nTools=document.getElementById('nTools'),
+  techEl=document.getElementById('tech'),navEl=document.querySelector('nav'),navHome=document.getElementById('nHome'),nHist=document.getElementById('nHist'),nMore=document.getElementById('nMore'),nContact=document.getElementById('nContact'),nProj=document.getElementById('nProj'),nCert=document.getElementById('nCert'),nTools=document.getElementById('nTools'),
   subLis=[...document.querySelectorAll('#sub li')],CHN=['C','HTML, CSS & JavaScript','React','Git & AI','DevOps'],CHS=['C','Web','React','Git & AI','DevOps'],
 
   tl=NAMES.map(n=>{const d=document.createElement('div');d.className='tl';d.textContent=n;document.body.appendChild(d);return d});
-var lastMove=0,magnet=true,light=false,sudoOn=false,sudoA=0,sudoStart=0,sudoLast=0,keyBuf='',sudoFrame=[[0,0]],sudoText=[[0,0]];
-let contactPts=[],orbT=[0,3.1416,1.5708,4.7124,.8],orbHover=-1,OX=[0,0,0,0,0],OY=[0,0,0,0,0],OP=[1,1,1,1,1],LGX=[0,0,0,0,0],LGY=0,logoB=[0,0,0,0,0],LC=[19,3,0,11,20],snowT0=0,snowK=0,snowWas=false,pileA=0,navSec=-1,navMob=false,topH=[],floorH=[],topN=0,box={x0:0,x1:0,y0:0},ball=null,lastMX=0,lastMT=0,wipeV=0,tk=1,step=0,suFrom=0,suTo=0,tStart=-1e4,tDur=1500,stepT=1,sparkPts=[[0,0]],four04=[[0,0]],PX=new Float32Array(0),PY=PX,PS=PX,PA=PX,PC=new Uint8Array(0),cyG=0,gitPts=[[0,0]],pipePts=[[0,0]],pipeAxis=[0,0,0,0],codeC=[[0,0]],codeW=[[0,0]],shape3=[],su=0,nHome=0,shapePts=[],logoPts=[],LP=[],tiltX=0,tiltY=0,tpx=-1,tpy=-1,ss=0,arrow=[],W,H,P=[],def,small,start=0,prev=0,burst=calm,mx=-999,my=-999,boom=0;
+var lastMove=0,magnet=true,light=false,modalOpen=false;
+let jumpMode=false,netNodes=[],netEdges=[],contactPts=[],orbT=[0,3.1416,1.5708,4.7124,.8],orbHover=-1,OX=[0,0,0,0,0],OY=[0,0,0,0,0],OP=[1,1,1,1,1],LGX=[0,0,0,0,0],LGY=0,logoB=[0,0,0,0,0],LC=[19,3,0,11,20],snowT0=0,snowK=0,snowWas=false,pileA=0,navSec=-1,navMob=false,topH=[],floorH=[],topN=0,box={x0:0,x1:0,y0:0},ball=null,lastMX=0,lastMT=0,wipeV=0,tk=1,step=0,suFrom=0,suTo=0,tStart=-1e4,tDur=1500,stepT=1,sparkPts=[[0,0]],four04=[[0,0]],PX=new Float32Array(0),PY=PX,PS=PX,PA=PX,PC=new Uint8Array(0),cyG=0,gitPts=[[0,0]],pipePts=[[0,0]],pipeAxis=[0,0,0,0],codeC=[[0,0]],codeW=[[0,0]],shape3=[],su=0,nHome=0,shapePts=[],logoPts=[],LP=[],tiltX=0,tiltY=0,tpx=-1,tpy=-1,ss=0,arrow=[],W,H,P=[],def,small,start=0,prev=0,burst=calm,mx=-999,my=-999,boom=0;
 const rnd=(a=1)=>Math.random()*a;
 function word(str,cy,size,face='700 #px "Space Grotesk",sans-serif',step,thick=.04){
   const o=document.createElement('canvas');o.width=W;o.height=H;
@@ -176,6 +277,11 @@ function word(str,cy,size,face='700 #px "Space Grotesk",sans-serif',step,thick=.
 
 Object.assign(ICONS,{"instagram":["M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077",24],"linkedin":["M116 3H12a8.91 8.91 0 00-9 8.8v104.42a8.91 8.91 0 009 8.78h104a8.93 8.93 0 009-8.81V11.77A8.93 8.93 0 00116 3zM39.17 107H21.06V48.73h18.11zm-9-66.21a10.5 10.5 0 1110.49-10.5 10.5 10.5 0 01-10.54 10.48zM107 107H88.89V78.65c0-6.75-.12-15.44-9.41-15.44s-10.87 7.36-10.87 15V107H50.53V48.73h17.36v8h.24c2.42-4.58 8.32-9.41 17.13-9.41C103.6 47.28 107 59.35 107 75z",128],"github":["M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12",24],"mail":["M3 5h18v14H3z M3.5 6l8.5 7 8.5-7",24,"s"]});
 Object.assign(ICONS,{whatsapp:["M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z", 24]});
+Object.assign(ICONS,{g_medal:['M12 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12z M8.5 14.5L7 21l5-3 5 3-1.5-6.5 M12 6.5l1.1 2.2 2.4.3-1.8 1.7.4 2.4-2.1-1.2-2.1 1.2.4-2.4-1.8-1.7 2.4-.3z',24,'s']});
+Object.assign(ICONS,{g_window:['M3 5h18v14H3z M3 9h18 M6 7h.01 M9 7h.01',24,'s'],g_mail:['M3 5h18v14H3z M3.5 6l8.5 7 8.5-7',24,'s'],
+  g_cert:['M3 4h18v12H3z M7 8h10 M7 11h5 M16 16.5a2.5 2.5 0 1 0 .01 0 M14.8 19l-.8 3 2-1.1 2 1.1-.8-3',24,'s'],
+  g_building:['M5 21V4h9v17 M14 9h5v12 M8 8h3 M8 12h3 M8 16h3 M16 13h1 M16 17h1 M3 21h18',24,'s'],
+  g_play:['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M10 8.5v7l6-3.5z',24,'s'],g_code:['M9 8l-5 4 5 4 M15 8l5 4-5 4 M13 6l-2 12',24,'s']});
 Object.assign(ICONS,{square:['M3 3H21V21H3Z',24,'s'],triangle:['M12 3.5L21.5 20H2.5Z',24,'s'],
   pointer:['M5 3L5 20L9.2 15.8L12.2 22L14.8 20.8L11.9 14.7L18 14.7Z',24]});
 function monoPts(lines,px,cx,cy){ // code text as points, ordered line by line, left to right
@@ -204,6 +310,32 @@ function drawPts(fn){ // run a canvas drawing, return its lit pixels as points
   const d=g.getImageData(0,0,W,H).data,pts=[];
   for(let j=0;j<H;j+=2)for(let i=0;i<W;i+=2)if(d[(j*W+i)*4+3]>128)pts.push([i,j]);
   return pts.sort(()=>Math.random()-.5);
+}
+function poly(u,n,rot,sx,sy,k0){ // a point on the outline of a regular polygon
+  const q=u*n,k=Math.floor(q)%n,t=q-Math.floor(q),a1=rot+k*6.2832/n,a2=rot+(k+1)*6.2832/n,f=n===4?1.15:1;
+  return[(Math.cos(a1)*(1-t)+Math.cos(a2)*t)*sx*f,(Math.sin(a1)*(1-t)+Math.sin(a2)*t)*sy*f];
+}
+function starPt(u){const q=u*10,k=Math.floor(q)%10,t=q-Math.floor(q),r1=k%2?.45:1,r2=(k+1)%2?.45:1,a1=-1.5708+k*.62832,a2=-1.5708+(k+1)*.62832;
+  return[Math.cos(a1)*r1*(1-t)+Math.cos(a2)*r2*t,Math.sin(a1)*r1*(1-t)+Math.sin(a2)*r2*t]}
+const SHAPES=[u=>poly(u,4,.7854,1,1),u=>poly(u,3,-1.5708,1,1),u=>poly(u,4,.7854,1.7,.85),u=>poly(u,5,-1.5708,1,1),u=>poly(u,6,0,1,1),u=>[Math.cos(6.2832*u),Math.sin(6.2832*u)],starPt];
+function buildNet(){ // a small web of "ideas": nodes joined to their nearest neighbours
+  let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647,nodes=[[0,0,0]];
+  while(nodes.length<26){const x=r()*2-1,y=r()*2-1,z=r()*2-1,d=x*x+y*y+z*z;if(d<=1&&d>.12)nodes.push([x,y,z])}
+  const E=[],seen=new Set(),d2=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2;
+  nodes.forEach((a,i)=>{
+    nodes.map((b,j)=>[j,d2(a,b)]).filter(([j])=>j!==i).sort((p,q)=>p[1]-q[1]).slice(0,i===0?5:2).forEach(([j])=>{
+      const k=i<j?i+'-'+j:j+'-'+i;if(!seen.has(k)){seen.add(k);E.push([i,j])}})});
+  netNodes=nodes;netEdges=E;
+}
+const ecgG=(p,c,w,a)=>a*Math.exp(-Math.pow((p-c)/w,2)),ecgY=ph=>ecgG(ph,.16,.045,.14)+ecgG(ph,.3,.012,-.14)+ecgG(ph,.335,.01,1)+ecgG(ph,.365,.013,-.26)+ecgG(ph,.62,.07,.26);
+const mkLabel=(html,cls)=>{const d=document.createElement('div');d.className='tl '+(cls||'');d.innerHTML=html;document.body.appendChild(d);return d},
+  pjEls=PROJECTS.map(p=>mkLabel(esc(p.name),'wr')),ceEls=CERTS.map(c=>mkLabel(esc(c.name)+'<small>'+esc(c.issuer)+' · '+esc(c.year)+'</small>','wr')),
+  pjTitle=mkLabel('Projects<small>tap one to open</small>','stl'),ceTitle=mkLabel('Certificates<small>tap one to open</small>','stl');
+function gridLayout(n){ // positions for n items: rows centred, icon size from the cell
+  const cols=Math.min(n,W<700?(n<=3?3:2):(n<=4?n:n<=6?3:4)),rows=Math.ceil(n/cols),topM=110,botM=W<700?90:64,cw=W/cols,ch=Math.min(190,(H-topM-botM)/rows),
+    y0=topM+(H-topM-botM-rows*ch)/2,x=[],y=[];
+  for(let j=0;j<n;j++){const r=Math.floor(j/cols),inRow=Math.min(cols,n-r*cols),c=j-r*cols;x.push((cols-inRow)*cw/2+(c+.5)*cw);y.push(y0+(r+.5)*ch-10)}
+  return{x,y,size:Math.min(120,Math.min(cw,ch)*.5)};
 }
 function iconPts(key,size,step){
   const [d,vb,mode]=ICONS[key],n=Math.ceil(size),o=document.createElement('canvas');o.width=o.height=n;
@@ -239,7 +371,7 @@ function build(){
   const cpx=Math.max(12,Math.min(30,W*.84/18));
   codeC=monoPts(['#include <stdio.h>','','int main() {','    printf("Hello, world!\\n");','    return 0;','}'],cpx,W/2,H/2);
   codeW=monoPts(['.box { padding: 24px; }'],Math.max(12,Math.min(24,W*.8/14)),W/2,H-(W<700?122:86));
-  cyG=H*.36;
+  cyG=H*.36;buildNet();
   const gw=Math.min(W*.84,640),gh=Math.min(gw*.5,H*.3),cr=W<700?6:8,GX=f=>W/2+f*gw,GY=f=>cyG+f*gh;
   gitPts=drawPts(g=>{ // branches and commits, with a spark for AI
     g.lineWidth=3;g.beginPath();g.moveTo(GX(-.5),GY(0));g.lineTo(GX(.5),GY(0));
@@ -271,12 +403,18 @@ function build(){
     });
   });
   four04=word('404',H*.4,Math.min(W*.36,300),'600 #px Poppins,sans-serif',1);
-  const tw=Math.min(W*.9,560),th=tw*(W<700?.72:.6),sx0=W/2-tw/2,sy0=H/2-th/2;
-  sudoFrame=drawPts(g=>{g.lineWidth=2.4;g.beginPath();if(g.roundRect)g.roundRect(sx0,sy0,tw,th,14);else g.rect(sx0,sy0,tw,th);g.stroke();
-    g.beginPath();g.moveTo(sx0,sy0+30);g.lineTo(sx0+tw,sy0+30);g.stroke();
-    for(let j=0;j<3;j++){g.beginPath();g.arc(sx0+20+j*18,sy0+15,5,0,6.29);g.fill()}});
-  sudoText=monoPts(['$ sudo deploy --idea','[sudo] password for diya: ********','Access granted.','[ ok ] curiosity.service running','[ ok ] learning.service  running','[ ok ] coffee.service    running'],
-    Math.max(11,Math.min(20,tw*.86/(35*.6))),W/2,sy0+30+(th-30)/2);
+  const gp=gridLayout(NP),gc=gridLayout(NC);
+  PGX=gp.x;PGY=gp.y;CGX=gc.x;CGY=gc.y;
+  projPts=PROJECTS.map(p=>iconPts(ICONS['g_'+p.glyph]?'g_'+p.glyph:'g_code',gp.size,1));
+  certPts=CERTS.map((c,j)=>iconPts('g_'+(c.glyph&&ICONS['g_'+c.glyph]?c.glyph:(j%2?'cert':'medal')),gc.size,1));
+  pjEls.forEach((el,j)=>{el.style.left=PGX[j]+'px';el.style.top=PGY[j]+gp.size/2+8+'px'});
+  ceEls.forEach((el,j)=>{el.style.left=CGX[j]+'px';el.style.top=CGY[j]+gc.size/2+8+'px'});
+  pjTitle.style.left=ceTitle.style.left='50%';pjTitle.style.top=ceTitle.style.top='72px';
+  document.querySelectorAll('.pgl').forEach(a=>a.remove());
+  const mkHit=(arr,xs,ys,size,cls)=>arr.forEach((it,j)=>{const a=document.createElement('button');a.type='button';a.className='pgl '+cls;a.setAttribute('aria-label',it.name+', open details');
+    a.style.cssText=`left:${xs[j]}px;top:${ys[j]}px;width:${size+30}px;height:${size+34}px;margin:${-(size+30)/2}px 0 0 ${-(size+30)/2}px`;
+    a.addEventListener('click',()=>openModal(cls,j,a));document.body.appendChild(a)});
+  mkHit(PROJECTS,PGX,PGY,gp.size,'p');mkHit(CERTS,CGX,CGY,gc.size,'c');
   contactPts=['instagram','linkedin','github','mail','whatsapp'].map(k=>iconPts(k,40,1));
   floorH=new Array(Math.ceil(W/COLW)+3).fill(0);topH=[];
   shapePts=['square','triangle','pointer'].map(k=>iconPts(k,Math.min(W,H)*.52,2));
@@ -296,11 +434,12 @@ function frame(now){
   start=start||now;
   const dt=Math.min(50,now-(prev||now));prev=now;
   const age=now-start,intro=!burst&&age<3300;
+  document.body.classList.toggle('intro',intro);
   // the whole scene leans toward the pointer, like a heavy 3D plate
   if(!calm){
     if(tpx<0){tpx=W/2;tpy=H/2}
     tiltX+=((tpx/W-.5)*10-tiltX)*.05;tiltY+=((tpy/H-.5)*8-tiltY)*.05;
-    tk+=((step===13?0:1)-tk)*.08;
+    tk+=((step===S_CONTACT?0:1)-tk)*.08;
     c.style.transform=`perspective(1100px) rotateX(${-tiltY*tk}deg) rotateY(${tiltX*tk}deg) scale(${1+.05*tk})`;
     const sh=`${-tiltX*3}px ${-tiltY*3}px`;
     MSGS.forEach(m=>m.el.style.translate=sh);techEl.style.translate=sh;
@@ -345,25 +484,29 @@ function frame(now){
     zoom=boom?(since<350?.6+.8*(1-(1-since/350)**3):1.4-.4*ease((since-350)/450)):1;
   if(!boom||since>650)document.body.classList.add('ready');
   // scroll progress, smoothed
-  { const pr=Math.min(1,Math.max(0,(now-tStart)/tDur));stepT=pr;su=suFrom+(suTo-suFrom)*(pr<.5?4*pr*pr*pr:1-Math.pow(-2*pr+2,3)/2); }
+  let djp=0;
+  { const pr=Math.min(1,Math.max(0,(now-tStart)/tDur));stepT=pr;
+    if(jumpMode){su=pr<.5?suFrom:suTo;djp=Math.pow(Math.sin(Math.PI*pr),1.5)}
+    else su=suFrom+(suTo-suFrom)*(pr<.5?4*pr*pr*pr:1-Math.pow(-2*pr+2,3)/2); }
   ss=Math.min(1,su);
   // scroll stages: about fades -> sphere forms the Docker logo -> explodes into the tech logos
   const cA=Math.cos(now*.0007),sA=Math.sin(now*.0007),cB=Math.cos(.5+Math.sin(now*.0004)*.15),sB=Math.sin(.5+Math.sin(now*.0004)*.15);
   const c1=v=>Math.min(1,Math.max(0,v)),cl=c1,
     sqE=ease(su-1),trE=ease(su-2),ptE=ease(su-3),hiE=ease(su-4),
     rC=c1(su-5),codeUp=ease(c1((su-5.3)/.7))*H*.18,cE=c1((su-5)/.3),
-    wE=ease(su-6),reE=ease(su-7),gE=ease(su-8),dE=ease(su-9),dkE=ease(su-10),tE=ease(su-11),ctE=ease(su-12),pE=ease(su-13),kc=ease((su-14)/.5),bE=ease((su-14.6)/.4),cd=.2*cE*(1-.9*tE),
+    wE=ease(su-6),reE=ease(su-7),gE=ease(su-8),dE=ease(su-9),dkE=ease(su-10),tE=ease(su-11),prE=ease(su-12),ceE=ease(su-(S_CT-1)),ctE=ease(su-(S_CONTACT-1)),pE=ease(su-S_CONTACT),kc=ease((su-S_BH)/.5),bE=ease((su-S_BH-.6)/.4),cd=.2*cE*(1-.9*tE),
     ins1=16+34*(.5+.5*Math.sin(now*.0009)),ins2=16+30*(.5+.5*Math.sin(now*.0007+1.3)),hwO=Math.min(W*.42,520),hhO=Math.min(H*.34,300),
     RB=[[hwO,hhO],[hwO-ins1,hhO-ins1],[hwO-ins1-ins2,hhO-ins1-ins2]],
-    PHW=W<700?Math.min(W*.4,170):Math.min(W*.34,470),PHH=W<700?PHW*1.5:PHW*.62,snapP=(pE>.999&&kc<.001||hiE>.999&&rC<.001)&&sudoA<.002,tb=pE*(1-bE),RIN=Math.min(W,H)*.12,
-    snowMode=step===13&&ctE>.995&&pE<.001&&sudoA<.002&&magnet&&!calm,
-    SE=[sqE,trE,ptE],lgE=Math.max(sqE,trE,ptE,tE),act=SE.concat([hiE,dkE,tE,rC,wE,reE,gE,dE,ctE,pE,kc,bE,sudoA]).some(e=>e>0&&e<1)?3:1,
+    PHW=W<700?Math.min(W*.4,170):Math.min(W*.34,470),PHH=W<700?PHW*1.5:PHW*.62,snapP=(pE>.999&&kc<.001||hiE>.999&&rC<.001||ptE>.999&&hiE<.001)&&djp<.01,tb=pE*(1-bE),RIN=Math.min(W,H)*.12,
+    snowMode=step===S_CONTACT&&ctE>.995&&pE<.001&&magnet&&!calm,
+    SE=[sqE,trE,ptE],lgE=Math.max(sqE,trE,ptE,tE),act=(jumpMode&&stepT<1)?4:SE.concat([hiE,dkE,tE,rC,wE,reE,gE,dE,prE,ceE,ctE,pE,kc,bE]).some(e=>e>0&&e<1)?3:1,
     wf=Math.min(1-.55*Math.max(Math.max(sqE,trE,ptE)*(1-dkE),tE)-.3*dkE*(1-tE),1-.8*cE),
     shown=cl((tE-.85)/.15)*(1-cl((su-12)/.15)),curCh=step>=6&&step<=10?step-6:-1,inHist=step>=5&&step<=10;
   navEl.classList.toggle('open',inHist);navHome.classList.toggle('cur',step<5);nHist.classList.toggle('cur',inHist);
-  nTools.classList.toggle('cur',step===11||step===12);nContact.classList.toggle('cur',step===13);nMore.classList.toggle('cur',step>=14);
+  nTools.classList.toggle('cur',step===11||step===12);nProj.classList.toggle('cur',step===S_PJ);nCert.classList.toggle('cur',step===S_CT);
+  nContact.classList.toggle('cur',step===S_CONTACT);nMore.classList.toggle('cur',step>=S_BH);
   subLis.forEach((li,j)=>li.classList.toggle('cur',j===curCh));
-  const secI=step<5?0:step<=10?1:step<=12?2:step===13?3:4,navItems=[navHome,nHist,nTools,nContact,nMore];
+  const secI=step<5?0:step<=10?1:step<=12?2:step===S_PJ?3:step===S_CT?4:step===S_CONTACT?5:6,navItems=[navHome,nHist,nTools,nProj,nCert,nContact,nMore];
   if(W<700){
     if(navSec!==secI||!navMob){navSec=secI;navMob=true;navItems.forEach((a,j)=>{const off=j-secI,ab=Math.abs(off);
       a.style.transform=`translateX(calc(-50% + ${off*104}px)) scale(${1-.22*ab})`;a.style.filter=ab?`blur(${Math.min(3,ab*1.6)}px)`:'none';
@@ -381,9 +524,15 @@ function frame(now){
   const cr=cfEl.getBoundingClientRect(),spc=Math.min(72,(W-48)/5);
   LGY=cr.bottom+46;
   for(let j=0;j<5;j++){LGX[j]=W/2+(j-2)*spc;orbEls[j].style.transform=`translate(${LGX[j]}px,${LGY}px)`}
-  document.body.classList.toggle('contact',step===13&&stepT>.55);
-  document.body.classList.toggle('hist',inHist&&stepT>.4);
-  hDots.forEach((d,j)=>d.classList.toggle('cur',j===step-5));hPrev.disabled=step<=5;hNext.disabled=step>=10;
+  document.body.classList.toggle('contact',step===S_CONTACT&&stepT>.55);
+  const rowNow=rowOf(step);
+  if(rowNow){const n=rowNow[1]-rowNow[0]+1;if(hDots.length!==n){hDotsEl.innerHTML='<i></i>'.repeat(n);hDots=[...hDotsEl.children]}
+    hDots.forEach((d,j)=>d.classList.toggle('cur',j===step-rowNow[0]));hPrev.disabled=step<=rowNow[0];hNext.disabled=step>=rowNow[1]}
+  document.body.classList.toggle('hist',!!rowNow&&stepT>.4);
+  progFill.style.transform=`scaleY(${Math.min(1,su/S_404)})`;
+  const pjS=cl((prE-.85)/.15)*(1-cl((su-S_PJ)/.15)),ceS=cl((ceE-.85)/.15)*(1-cl((su-S_CT)/.15));
+  pjEls.forEach(el=>el.style.opacity=pjS);pjTitle.style.opacity=pjS;ceEls.forEach(el=>el.style.opacity=ceS);ceTitle.style.opacity=ceS;
+  document.body.classList.toggle('projs',step===S_PJ&&stepT>.55);document.body.classList.toggle('certs',step===S_CT&&stepT>.55);
   let snowKeep=1;
   if(snowMode){ // snow: falls, piles up on the text box and the floor, and can be wiped into a snowball
     box.x0=cr.left;box.x1=cr.right;box.y0=cr.top;
@@ -391,12 +540,14 @@ function frame(now){
     if(!snowWas){snowT0=now;topN=0;topH.fill(0);floorH.fill(0)}
     snowK=Math.min(1,Math.max(0,(now-snowT0-700)/1500));
     snowKeep=1-cl((now-snowT0)/1500);
+    { // the banks rise steadily toward their full height (a wipe grows back the same way)
+      const prog=1-Math.exp(-Math.max(0,now-snowT0-1200)/22000),g=Math.min(1,.004*dt/16.7);
+      for(let c=0;c<topH.length;c++)topH[c]+=(11*prog*(.82+.18*Math.sin(c*.37)*Math.cos(c*.11+1))-topH[c])*g;
+      for(let c=0;c<floorH.length;c++)floorH[c]+=(16*prog*(.82+.18*Math.sin(c*.29+2)*Math.cos(c*.07))-floorH[c])*g;
+    }
     wipeCheck(now);
   }
   snowWas=snowMode;
-  sudoA+=((sudoOn?1:0)-sudoA)*Math.min(1,dt*.006);
-  document.body.classList.toggle('sudo',sudoOn);
-  const sprog=cl((now-sudoStart-500)/4500);
   sndFrame(pE,kc,bE);
   document.body.classList.toggle('away',ss>.12);
   for(const m of MSGS){ // each message writes itself word by word once its step has settled
@@ -420,16 +571,39 @@ function frame(now){
       p.pf=1100/(1100+z2);
       tx=W/2+x1*p.pf;ty=H/2+y1*p.pf;
     }
-    for(let k=0;k<3;k++){ // then square -> triangle -> mouse pointer
-      const e=SE[k];
-      if(e>0){
-        let gx,gy,pfv=1;
-        if(k<2){ // cube and tetrahedron spin on their own, in perspective
-          const q=shape3[k],pt=q[i%q.length],x0=pt[0]*cA+pt[2]*sA,z0=pt[2]*cA-pt[0]*sA,y0=pt[1]*cB-z0*sB,z1=pt[1]*sB+z0*cB;
-          pfv=1100/(1100+z1);gx=x0*pfv;gy=y0*pfv;
-        }else{const pts=shapePts[2];[gx,gy]=pts[i%pts.length]}
-        const bs=Math.sin(Math.PI*e)*Math.hypot(W,H)*.4*p.rad;
-        tx+=(W/2+gx-tx)*e+Math.cos(p.th+k)*bs;ty+=(H/2+gy-ty)*e+Math.sin(p.th+k)*bs;p.pf+=(pfv-p.pf)*e}
+    if(sqE>0){ // section 1: one outline keeps turning into the next shape (square, triangle, rectangle, pentagon, hexagon, circle, star), spinning in 3D
+      const R=Math.min(W,H)*.22,cyS=H*.46,idx=Math.floor(now/2600)%7,nx=(idx+1)%7,m=ease(((now%2600)-1700)/900),
+        u=(i*.6180339)%1,A=SHAPES[idx](u),B=SHAPES[nx](u),px=(A[0]+(B[0]-A[0])*m)*R,py=(A[1]+(B[1]-A[1])*m)*R,pz=(((i*.7548777)%1)-.5)*.44*R,
+        ay=now*.0008,x1=px*Math.cos(ay)+pz*Math.sin(ay),z1=pz*Math.cos(ay)-px*Math.sin(ay),
+        y1=py*Math.cos(.35)-z1*Math.sin(.35),z2=py*Math.sin(.35)+z1*Math.cos(.35),f=1100/(1100+z2),
+        bs=Math.sin(Math.PI*sqE)*Math.hypot(W,H)*.1*p.rad;
+      tx+=(W/2+x1*f-tx)*sqE+Math.cos(p.th+41)*bs;ty+=(cyS+y1*f-ty)*sqE+Math.sin(p.th+41)*bs;p.pf+=(f-p.pf)*sqE;
+    }
+    if(trE>0){ // section 2: a web of ideas, with pulses of light running along its lines
+      const R=Math.min(W,H)*.3,g6=i%6;let nx,ny,nz,col=0;
+      if(g6<2){const nd=netNodes[(i*7)%netNodes.length],rr=(nd===netNodes[0]?9:5)*Math.sqrt((i*.7548777)%1);
+        nx=nd[0]*R+rr*Math.sin(p.ph)*Math.cos(p.th);ny=nd[1]*R+rr*Math.cos(p.ph);nz=nd[2]*R;col=17}
+      else{const e=netEdges[(i/6|0)%netEdges.length],A=netNodes[e[0]],B=netNodes[e[1]],t=(((i*.6180339)%1)+now*.00012*(1+(e[0]+e[1])%3))%1;
+        nx=(A[0]+(B[0]-A[0])*t)*R;ny=(A[1]+(B[1]-A[1])*t)*R;nz=(A[2]+(B[2]-A[2])*t)*R;col=i%3===0?0:14}
+      const ay=now*.0004,x1=nx*Math.cos(ay)+nz*Math.sin(ay),z1=nz*Math.cos(ay)-nx*Math.sin(ay),
+        y1=ny*Math.cos(.3)-z1*Math.sin(.3),z2=ny*Math.sin(.3)+z1*Math.cos(.3),f=1100/(1100+z2),
+        bs=Math.sin(Math.PI*trE)*Math.hypot(W,H)*.1*p.rad;
+      tx+=(W/2+x1*f-tx)*trE+Math.cos(p.th+43)*bs;ty+=(H/2+y1*f-ty)*trE+Math.sin(p.th+43)*bs;p.pf+=(f-p.pf)*trE;
+      if(trE>.5)ci_=col;
+    }
+    if(ptE>0){ // section 3: an ECG, the heartbeat line sweeping across a monitor grid
+      const Wd=W*.92,cyE=H*.4,GH=Math.min(H*.4,320),L=Math.min(W*.5,420),amp=Math.min(H*.18,140),sweep=(now*.0003)%1,u=(i*.6180339)%1;
+      let gx,gy,col=5,pfT=1;
+      if(i%5===0){ // faint grid
+        const ux=u,uy=(i*.7548777)%1,vert=i%2===0;
+        gx=vert?W/2+Math.round((ux-.5)*Wd/40)*40:W/2+(ux-.5)*Wd;gy=vert?cyE+(uy-.5)*GH:cyE+Math.round((uy-.5)*GH/40)*40;pfT=.45;
+      }else{
+        const x0=(u-.5)*Wd,ph=(((x0+now*.16)/L)%1+1)%1,d=((sweep-u)%1+1)%1;
+        gx=W/2+x0;gy=cyE-amp*ecgY(ph)+(((i*.37)%1)-.5)*2.5;pfT=.7+.9*Math.max(0,1-d*5);
+      }
+      const bs=Math.sin(Math.PI*ptE)*Math.hypot(W,H)*.1*p.rad;
+      tx+=(gx-tx)*ptE+Math.cos(p.th+47)*bs;ty+=(gy-ty)*ptE+Math.sin(p.th+47)*bs;p.pf+=(pfT-p.pf)*ptE;
+      if(ptE>.5)ci_=col;
     }
     if(hiE>0){ // history: a glowing core with small dots orbiting it, every dot smaller than the core
       const g5=i%5;let gx,gy,col=0,pfT=1;
@@ -497,13 +671,23 @@ function frame(now){
       const j=i%12,[gx,gy]=logoPts[j][(i/12|0)%logoPts[j].length],bs=Math.sin(Math.PI*tE)*Math.hypot(W,H)*.4*p.rad;
       tx+=(LP[j][0]+gx-tx)*tE+Math.cos(p.th)*bs;ty+=(LP[j][1]+gy-ty)*tE+Math.sin(p.th)*bs;p.pf+=(1-p.pf)*tE;if(tE>.5)ci_=0;
     }
+    if(prE>0){ // projects: one page, a grid of small particle pictures
+      const j=i%NP,pts=projPts[j],[gx,gy]=pts[(i/NP|0)%pts.length],bs=Math.sin(Math.PI*prE)*Math.hypot(W,H)*.1*p.rad;
+      tx+=(PGX[j]+gx-tx)*prE+Math.cos(p.th+53)*bs;ty+=(PGY[j]+gy-ty)*prE+Math.sin(p.th+53)*bs;p.pf+=(1-p.pf)*prE;
+      if(prE>.5)ci_=ACC[j%ACC.length];
+    }
+    if(ceE>0){ // certificates: the same kind of grid
+      const j=i%NC,pts=certPts[j],[gx,gy]=pts[(i/NC|0)%pts.length],bs=Math.sin(Math.PI*ceE)*Math.hypot(W,H)*.1*p.rad;
+      tx+=(CGX[j]+gx-tx)*ceE+Math.cos(p.th+59)*bs;ty+=(CGY[j]+gy-ty)*ceE+Math.sin(p.th+59)*bs;p.pf+=(1-p.pf)*ceE;
+      if(ceE>.5)ci_=ACC2[j%ACC2.length];
+    }
     if(ctE>0){ // contact: the particles burst to random places, hang there, then fall like snow
       if(p.sx===undefined){p.sx=rnd(W);p.sy=rnd(H*.8)}
       const logo=i%5===0;let gx,gy,col=0,pfT=.8;
       if(logo){ // five small particle logos under the text box
         const j=(i/5|0)%5,[lx,ly]=contactPts[j][(i/25|0)%contactPts[j].length],b=logoB[j]>0?cl((now-logoB[j])/650):0;
         gx=LGX[j]+lx*(1+b*5)+Math.cos(p.th)*b*70;gy=LGY+ly*(1+b*5)+Math.sin(p.th)*b*70;col=LC[j];pfT=1+b*1.2;
-      }else{gx=p.sx;gy=p.sy;p.sn=1;p.fl=i%20===3}
+      }else{gx=p.sx;gy=p.sy;p.sn=1;p.fl=i%40===3}
       const bs=Math.sin(Math.PI*ctE)*Math.hypot(W,H)*.25*p.rad;
       tx+=(gx-tx)*ctE+Math.cos(p.th+29)*bs;ty+=(gy-ty)*ctE+Math.sin(p.th+29)*bs;p.pf+=(pfT-p.pf)*ctE;
       if(ctE>.5)ci_=col;
@@ -533,11 +717,7 @@ function frame(now){
       tx+=(gx-tx)*bE+Math.cos(p.th+23)*bs;ty+=(gy-ty)*bE+Math.sin(p.th+23)*bs;p.pf+=(1-p.pf)*bE;
       if(bE>.5)ci_=15;
     }
-    if(sudoA>.002){ // the hidden terminal, typed out by the particles
-      if(i%5===0){const [gx,gy]=sudoFrame[(i/5|0)%sudoFrame.length];tx+=(gx-tx)*sudoA;ty+=(gy-ty)*sudoA;if(sudoA>.5)ci_=10}
-      else{const n=sudoText.length,idx=i%n,[gx,gy]=sudoText[idx],cj=sudoA*ease((sprog*1.25-idx/n)/.25);
-        tx+=(gx-tx)*cj;ty+=(gy-ty)*cj;p.pf+=(1-p.pf)*cj;if(cj>.5)ci_=5}
-    }
+    if(djp>.001){const dd=djp*Math.hypot(W,H)*.4*p.rad;tx+=Math.cos(p.th+37)*dd;ty+=Math.sin(p.th+37)*dd}
     // time runs slower for particles close to the pointer
     const near=Math.max(0,1-Math.hypot(tx-mx,ty-my)/100),slow=1-near*.8;
     p.t+=dt*slow;
@@ -568,7 +748,8 @@ function frame(now){
     PX[i]=p.x;PY[i]=p.y;PS[i]=p.s*.75*Math.min(p.pf,2.2);PC[i]=ci_;
     PA[i]=Math.min(1,(.9-.35*sp)*(1-cd*(1-tb))*dz*(1+tb*.5)*(i>=nHome?Math.min(1,sp*4):1));
     if(p.bh&&pE>.5&&Math.hypot(p.x-W/2,p.y-H/2)<RIN*.98)PA[i]=0; // the far side of the disk hides behind the hole
-    if(snowMode&&p.sn&&!p.fl)PA[i]*=snowKeep; // only a few flakes stay, the rest of the burst fades out
+    if(snowMode&&p.sn&&!p.fl)PA[i]*=snowKeep;
+ // only a few flakes stay, the rest of the burst fades out
   }
   if(pE>.05&&kc<.98){ // the event horizon: a true black disc
     x.globalCompositeOperation='source-over';x.globalAlpha=pE*(1-kc);x.fillStyle=light?'#05060a':'#000';
@@ -593,19 +774,23 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 
-const LAST=15;
+const LAST=S_404;
 function go(k){
   k=Math.max(0,Math.min(LAST,k));
-  if(k===step||sudoOn||!document.body.classList.contains('ready'))return;
-  suFrom=su;step=k;suTo=k;tStart=performance.now();tDur=k===15&&suFrom<15?2800:k===14&&suFrom<14?2600:Math.min(3200,1500+Math.abs(suTo-suFrom)*140);
-  sndStep(k,tDur);
+  if(k===step||modalOpen||!document.body.classList.contains('ready'))return;
+  jumpMode=Math.abs(k-step)>1;suFrom=su;step=k;suTo=k;tStart=performance.now();tDur=jumpMode?1900:k===S_404&&suFrom<S_404?2800:k===S_BH&&suFrom<S_BH?2600:Math.min(3200,1500+Math.abs(suTo-suFrom)*140);
+  sndStep(k,tDur);vib(10);
 }
-const inHistory=()=>step>=5&&step<=10;
-function vnav(d){if(d>0)go(inHistory()?11:step+1);else go(inHistory()?4:step===11?5:step-1)}
-function hnav(d){if(inHistory())go(Math.max(5,Math.min(10,step+d)))}
+const ROWS=[[5,10]],rowOf=st=>ROWS.find(r=>st>=r[0]&&st<=r[1]);
+function vnav(d){const r=rowOf(step);
+  if(d>0)go(r?r[1]+1:step+1);
+  else if(r)go(r[0]-1);
+  else{const pr=rowOf(step-1);go(pr?pr[0]:step-1)}}
+function hnav(d){const r=rowOf(step);if(r)go(Math.max(r[0],Math.min(r[1],step+d)))}
 let lastW=0,tx0=0,ty0=0,tIn=false;
-const inForm=e=>!!(e.target&&e.target.closest&&e.target.closest('#cform'));
+const inForm=e=>!!(e.target&&e.target.closest&&e.target.closest('#cform,.mcard'));
 addEventListener('wheel',e=>{
+  if(modalOpen){if(!(e.target.closest&&e.target.closest('.mcard')))e.preventDefault();return}
   if(inForm(e)&&e.target.tagName==='TEXTAREA'&&e.target.scrollHeight>e.target.clientHeight)return;
   e.preventDefault();const t=performance.now(),gap=t-lastW;lastW=t;
   const horiz=Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey,d=horiz?(e.deltaX||e.deltaY):e.deltaY;
@@ -615,23 +800,25 @@ addEventListener('wheel',e=>{
 addEventListener('touchstart',e=>{tIn=inForm(e);tx0=e.touches[0].clientX;ty0=e.touches[0].clientY},{passive:true});
 addEventListener('touchmove',e=>{if(!inForm(e))e.preventDefault()},{passive:false});
 addEventListener('touchend',e=>{
-  if(tIn||performance.now()-tStart<tDur*.7)return;
+  if(modalOpen||tIn||performance.now()-tStart<tDur*.7)return;
   const dx=tx0-e.changedTouches[0].clientX,dy=ty0-e.changedTouches[0].clientY;
   if(Math.abs(dx)>Math.abs(dy)){if(Math.abs(dx)>40)hnav(dx>0?1:-1)}else if(Math.abs(dy)>36)vnav(dy>0?1:-1);
 });
 addEventListener('keydown',e=>{
   if(e.target&&(e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT'))return;
   const k=e.key;
-  if(sudoOn){if(k==='Escape'||k==='Enter')closeSudo();return}
-  if(k.length===1){keyBuf=(keyBuf+k.toLowerCase()).slice(-4);if(keyBuf==='sudo'){openSudo();return}}
+  if(modalOpen){if(k==='Escape')closeModal();return}
   if(k==='ArrowDown'||k==='PageDown'||k===' '){e.preventDefault();vnav(1)}
   else if(k==='ArrowUp'||k==='PageUp'){e.preventDefault();vnav(-1)}
-  else if(k==='ArrowRight'){e.preventDefault();if(inHistory())hnav(1);else vnav(1)}
-  else if(k==='ArrowLeft'){e.preventDefault();if(inHistory())hnav(-1);else vnav(-1)}
+  else if(k==='ArrowRight'){e.preventDefault();if(rowOf(step))hnav(1);else vnav(1)}
+  else if(k==='ArrowLeft'){e.preventDefault();if(rowOf(step))hnav(-1);else vnav(-1)}
   else if(k==='Home')go(0);else if(k==='End')go(LAST);
 });
-const hDots=[...document.querySelectorAll('#hDots i')],hPrev=document.getElementById('hPrev'),hNext=document.getElementById('hNext');
+const hDotsEl=document.getElementById('hDots');let hDots=[...hDotsEl.children];const hPrev=document.getElementById('hPrev'),hNext=document.getElementById('hNext');
 hPrev.addEventListener('click',()=>{hnav(-1);sfxClick()});hNext.addEventListener('click',()=>{hnav(1);sfxClick()});
+const progEl=document.getElementById('prog');
+[0,1,5,11,S_PJ,S_CT,S_CONTACT,S_BH].forEach(k=>{const b=document.createElement('b');b.style.top=(k/S_404*100)+'%';progEl.appendChild(b)});
+progEl.addEventListener('click',e=>{const r=progEl.getBoundingClientRect();go(Math.round(Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))*S_404))});
 
 // ---- snow on the contact page: sparse flakes fall, soft banks build up on the text box and the floor, a swipe sweeps the box bank away
 function addBank(arr,c,amt,max){
@@ -643,19 +830,17 @@ function snowStep(p,dt,now){
   if(!p.sv){p.sv=.03+Math.random()*.06;p.sph=Math.random()*6.28}
   p.y+=p.sv*dt*snowK;p.x+=Math.sin(now*.0007+p.sph)*.035*dt*snowK;
   if(p.x<0)p.x+=W;else if(p.x>W)p.x-=W;
-  const grow=p.fl||now-snowT0<4000,floorY=H*.968;
+  const grow=!!p.fl,floorY=H*.968;
   if(p.x>box.x0&&p.x<box.x1&&p.y>=box.y0-(topH[((p.x-box.x0)/COLW)|0]||0)-1&&p.y<box.y0+10){
-    if(grow)addBank(topH,((p.x-box.x0)/COLW)|0,6,11);
     p.x=Math.random()*W;p.y=-4-Math.random()*H*.3;
   }else if(p.y>=floorY-(floorH[(p.x/COLW)|0]||0)){
-    if(grow)addBank(floorH,(p.x/COLW)|0,6,16);
     p.x=Math.random()*W;p.y=-4-Math.random()*H*.3;
   }
 }
 function wipeCheck(now){
   const dtm=Math.max(1,now-lastMT);wipeV=(mx-lastMX)/dtm;lastMX=mx;lastMT=now;
   if(mx>box.x0-30&&mx<box.x1+30&&my>box.y0-80&&my<box.y0+14&&Math.abs(wipeV)>.5){
-    for(let c=0;c<topH.length;c++)if(Math.abs(box.x0+c*COLW-mx)<60)topH[c]*=.7;
+    for(let c=0;c<topH.length;c++)if(Math.abs(box.x0+c*COLW-mx)<70)topH[c]*=.45;
   }
 }
 function drawBank(arr,x0,baseY,full){
@@ -670,26 +855,20 @@ function drawBank(arr,x0,baseY,full){
   if(light){x.strokeStyle='rgba(0,0,0,.14)';x.lineWidth=1;x.stroke()}
 }
 
-// ---- contact form: Google sign-in is required to send
-const cmsg=document.getElementById('cmsg'),csend=document.getElementById('csend'),gsign=document.getElementById('gsign'),gtxt=gsign.querySelector('span'),cnote=document.getElementById('cnote');
-let signedIn=false,visitor='';
-const GOOGLE_CLIENT_ID='',EMAIL='hello@example.com'; // real Google sign-in needs a client ID and your own domain
-function refreshSend(){csend.disabled=!(signedIn&&cmsg.value.trim().length>2)}
-gsign.addEventListener('click',()=>{
-  if(signedIn){signedIn=false;visitor='';gtxt.textContent='Sign in with Google';cnote.textContent='Sign in with Google to send';refreshSend();return}
-  signedIn=true;visitor='Demo visitor';gtxt.textContent='Signed in · Sign out';cnote.textContent='Demo sign-in: Google is not connected yet';refreshSend();sfxClick();
-});
-cmsg.addEventListener('input',refreshSend);
+// ---- contact form: the message is posted as an issue on the GitHub repo, so it is stored in GitHub itself (visitors sign in to GitHub there)
+const cmsg=document.getElementById('cmsg'),cname=document.getElementById('cname'),csend=document.getElementById('csend'),cnote=document.getElementById('cnote');
+cmsg.addEventListener('input',()=>{csend.disabled=cmsg.value.trim().length<3});
 csend.addEventListener('click',()=>{
   if(csend.disabled)return;
-  location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Message from your portfolio')+'&body='+encodeURIComponent(cmsg.value.trim()+'\n\n— '+visitor);
-  cnote.textContent='Opening your mail app with the message ready…';
+  const who=cname.value.trim()||'a visitor',body=cmsg.value.trim()+'\n\n— '+who;
+  window.open('https://github.com/'+CONTACT.repo+'/issues/new?title='+encodeURIComponent('Message from '+who)+'&body='+encodeURIComponent(body),'_blank');
+  cnote.textContent='GitHub opened in a new tab. Press “Submit new issue” there to send it.';vib(15);sfxClick();
 });
 // ---- particle logos: they burst and grow before the link opens
 orbEls.forEach((el,j)=>el.addEventListener('click',e=>{
   e.preventDefault();
   if(logoB[j]&&performance.now()-logoB[j]<2000)return;
-  logoB[j]=performance.now();sfxClick();
+  logoB[j]=performance.now();sfxClick();vib(18);
   const url=el.href,mail=url.startsWith('mailto:'),win=mail?null:window.open('','_blank');
   setTimeout(()=>{if(win){win.opener=null;win.location.href=url}else location.href=url},650);
   setTimeout(()=>{logoB[j]=0},1900);
@@ -697,8 +876,10 @@ orbEls.forEach((el,j)=>el.addEventListener('click',e=>{
 navHome.addEventListener('click',e=>{e.preventDefault();go(0)});
 nHist.addEventListener('click',e=>{e.preventDefault();go(5)});
 nTools.addEventListener('click',e=>{e.preventDefault();go(11)});
-nMore.addEventListener('click',e=>{e.preventDefault();go(14)});
-nContact.addEventListener('click',e=>{e.preventDefault();go(13)});
+nMore.addEventListener('click',e=>{e.preventDefault();go(S_BH)});
+nContact.addEventListener('click',e=>{e.preventDefault();go(S_CONTACT)});
+nProj.addEventListener('click',e=>{e.preventDefault();go(S_PJ)});
+nCert.addEventListener('click',e=>{e.preventDefault();go(S_CT)});
 subLis.forEach((li,j)=>li.addEventListener('click',()=>go(6+j)));
 
 // ---- sound: everything is synthesized with the Web Audio API, no files
@@ -740,7 +921,7 @@ const sfxHover=()=>tone(1500,.05,'sine',.025,0,.1),sfxClick=()=>tone(660,.08,'si
   sfxChime=k=>{const n=[0,2,4,7,9,12][k%6],f=220*Math.pow(2,n/12);[0,4,7].forEach((d,j)=>setTimeout(()=>{tone(f*Math.pow(2,d/12),1.4,'sine',.045,0,.6);tone(f*Math.pow(2,d/12)*2,.8,'triangle',.015,0,.6)},j*90))};
 function sndStep(k,dur){
   if(!SND.on)return;
-  if(k===15)setTimeout(sfxBoom,dur*.57);
+  if(k===S_404)setTimeout(sfxBoom,dur*.57);
 }
 // original ambient score: slow organ-like chords, a soft arpeggio and a long echo
 const CHORDS=[[57,60,64,71],[53,57,60,64],[48,52,55,62],[55,59,62,69]],mf=m=>440*Math.pow(2,(m-69)/12);
@@ -808,11 +989,61 @@ magBtn.addEventListener('click',()=>{
   else tone(120,.4,'sawtooth',.05,700,.3);
 });
 
-// ---- hidden terminal: type "sudo" anywhere, or triple-click / triple-tap the name
-function openSudo(){if(sudoOn)return;sudoOn=true;sudoStart=performance.now();sudoLast=0}
-function closeSudo(){sudoOn=false}
-document.getElementById('sudoHit').addEventListener('click',closeSudo);
-document.getElementById('me').addEventListener('click',e=>{if(e.detail>=3)openSudo()});
+// ---- fireworks from the CV button
+const fx=document.getElementById('fx'),fxc=fx.getContext('2d'),rockets=[],sparks=[];let fxOn=false;
+function fireworks(ox,oy){
+  fx.width=innerWidth;fx.height=innerHeight;
+  for(let k=0;k<7;k++)setTimeout(()=>{const f=38+Math.random()*22,tx=innerWidth*(.15+Math.random()*.7),ty=innerHeight*(.18+Math.random()*.4);rockets.push({x:ox,y:oy,vx:(tx-ox)/f,vy:(ty-oy)/f,life:0,tgt:f,hue:Math.random()*360})},k*140);
+  if(!fxOn){fxOn=true;requestAnimationFrame(fxLoop)}
+}
+function fxLoop(){
+  fxc.clearRect(0,0,fx.width,fx.height);
+  for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.x+=r.vx;r.y+=r.vy;r.life++;
+    fxc.fillStyle=`hsl(${r.hue},100%,70%)`;fxc.fillRect(r.x,r.y,3,3);
+    if(r.life>r.tgt){rockets.splice(i,1);noise(.3,.1,2200,200,'bandpass');
+      for(let k=0;k<70;k++){const a=Math.random()*6.2832,v=1.5+Math.random()*4.5;sparks.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,a:1,h:r.hue+(Math.random()-.5)*40})}}}
+  for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.x+=s.vx;s.y+=s.vy;s.vy+=.05;s.vx*=.985;s.a-=.014;
+    if(s.a<=0){sparks.splice(i,1);continue}fxc.fillStyle=`hsla(${s.h},100%,65%,${s.a})`;fxc.fillRect(s.x,s.y,2.4,2.4)}
+  if(rockets.length||sparks.length||false)requestAnimationFrame(fxLoop);else{fxOn=false;fxc.clearRect(0,0,fx.width,fx.height)}
+}
+const cvBtn=document.getElementById('cv');
+cvBtn.addEventListener('click',()=>{
+  const r=cvBtn.getBoundingClientRect();fireworks(r.left+r.width/2,r.top+r.height/2);vib([20,60,20]);sfxClick();
+  setTimeout(()=>{const a=document.createElement('a');a.href=CONTACT.cv;a.download='Diya-El-Fadhil-CV.pdf';document.body.appendChild(a);a.click();a.remove()},1100);
+});
+// ---- skip or replay the intro
+const skipIntro=()=>{if(!burst&&document.body.classList.contains('intro'))start=-1e6};
+addEventListener('pointerdown',skipIntro);addEventListener('keydown',skipIntro);
+document.getElementById('replay').addEventListener('click',()=>{
+  step=0;su=suFrom=suTo=0;stepT=1;jumpMode=false;document.body.classList.remove('ready');burst=false;boom=0;start=0;
+  for(const p of P){p.x=p.ex;p.y=p.ey;p.vx=p.vy=0;p.ap=undefined}
+  MSGS.forEach(m=>{m.mp=0;m.words.forEach(el=>{el.style.opacity=0;el.style.filter='';el.style.transform=''})});
+  tl.forEach(el=>el.style.opacity=0);pjEls.concat(ceEls,[pjTitle,ceTitle]).forEach(el=>el.style.opacity=0);
+  document.body.classList.remove('contact','hist','projs','certs');snowWas=false;ball=null;topH.fill(0);floorH.fill(0);vib(12);
+});
+// ---- pop-up card for a project or certificate: picture (or a particle-style icon), heading, description, link
+const modalEl=document.getElementById('modal'),mcard=modalEl.querySelector('.mcard'),mimg=modalEl.querySelector('.mimg'),mlab=modalEl.querySelector('.mlab'),
+  mtitle=document.getElementById('mtitle'),mmeta=modalEl.querySelector('.mmeta'),mdesc=modalEl.querySelector('.mdesc'),mlink=modalEl.querySelector('.mlink'),mclose=modalEl.querySelector('.mclose');
+const iconSVG=(key,color)=>{const [d,vb]=ICONS[key]||ICONS.g_code;return `<svg viewBox="0 0 ${vb} ${vb}" fill="none" stroke="${color}" stroke-width="${vb/24*1.4}" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`};
+function openModal(kind,j,btn){
+  const proj=kind==='p',it=proj?PROJECTS[j]:CERTS[j],accs=proj?ACC:ACC2,col=(light?PALL:PALD)[accs[j%accs.length]],
+    key=proj?(ICONS['g_'+it.glyph]?'g_'+it.glyph:'g_code'):'g_'+(it.glyph&&ICONS['g_'+it.glyph]?it.glyph:(j%2?'cert':'medal'));
+  mimg.style.setProperty('--c',col);
+  mimg.innerHTML=it.image?`<img src="${esc(it.image)}" alt="${esc(it.name)}">`:iconSVG(key,col);
+  const im=mimg.querySelector('img');if(im)im.onerror=()=>{mimg.innerHTML=iconSVG(key,col)};
+  mlab.textContent=proj?`Project · ${j+1} of ${NP}`:`Certificate · ${j+1} of ${NC}`;
+  mtitle.textContent=it.name;mmeta.textContent=proj?it.tag:`${it.issuer} · ${it.year}`;mdesc.textContent=it.text||'';
+  if(proj){mlink.hidden=false;if(it.link){mlink.href=it.link;mlink.classList.remove('off');mlink.textContent='Open project ↗'}else{mlink.removeAttribute('href');mlink.classList.add('off');mlink.textContent='Link coming soon'}}
+  else if(it.link){mlink.hidden=false;mlink.href=it.link;mlink.classList.remove('off');mlink.textContent='View credential ↗'}else mlink.hidden=true;
+  const r=btn.getBoundingClientRect();mcard.style.setProperty('--dx',(r.left+r.width/2-innerWidth/2)+'px');mcard.style.setProperty('--dy',(r.top+r.height/2-innerHeight/2)+'px');
+  modalEl.classList.add('open');modalEl.setAttribute('aria-hidden','false');modalOpen=true;mcard.scrollTop=0;sfxClick();vib(12);setTimeout(()=>mclose.focus(),60);
+}
+function closeModal(){modalEl.classList.remove('open');modalEl.setAttribute('aria-hidden','true');modalOpen=false;vib(8)}
+modalEl.querySelector('.mback').addEventListener('click',closeModal);mclose.addEventListener('click',closeModal);
+// ---- the page text for search engines and screen readers (projects and certificates come from the lists above)
+document.getElementById('srLists').innerHTML='<section><h2>Projects</h2><ul>'+PROJECTS.map(p=>`<li><strong>${esc(p.name)}</strong> (${esc(p.tag)}). ${esc(p.text)}</li>`).join('')+'</ul></section>'+
+  (CERTS.some(c=>!/^Add your/.test(c.name))?'<section><h2>Certificates</h2><ul>'+CERTS.filter(c=>!/^Add your/.test(c.name)).map(c=>`<li>${esc(c.name)}, ${esc(c.issuer)}, ${esc(c.year)}</li>`).join('')+'</ul></section>':'');
+
 document.querySelectorAll('nav a,#sub li,.tbtn').forEach(el=>{if(el.classList.contains('tbtn'))el.addEventListener('pointerenter',sfxHover);else el.addEventListener('click',sfxClick)});
 document.addEventListener('touchstart',()=>{},{passive:true});
 
